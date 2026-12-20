@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');const m=require('./model.js');
+const a={revenue:1000,growth:0,margin:20,tax:25,da:0,capex:0,nwc:0,wacc:10,terminalGrowth:0,cash:100,debt:200,shares:100};
+const d=m.forecast(a);assert.ok(Math.abs(d.ev-1500)<1e-8);assert.ok(Math.abs(d.equity-1400)<1e-8);assert.ok(Math.abs(d.perShare-14)<1e-8);assert.equal(d.rows[0].fcf,150);assert.throws(()=>m.forecast({...a,wacc:2,terminalGrowth:2}));assert.throws(()=>m.forecast({...a,shares:0}));assert.throws(()=>m.forecast({...a,revenue:NaN}));
+const b={cash:100,receivables:150,inventory:100,otherCurrentAssets:50,ppe:500,otherAssets:100,payables:100,currentDebt:50,otherCurrentLiabilities:50,longDebt:250,otherLiabilities:50,equity:500};assert.equal(m.balance(b).balanced,true);assert.equal(m.balance({...b,equity:499}).difference,1);
+const c=m.multiples({ebitda:200,evMultiple:10,netIncome:90,peMultiple:15,cash:100,debt:300,shares:100});assert.equal(c.ev,2000);assert.equal(c.evPerShare,18);assert.equal(c.pePerShare,13.5);console.log('All finance model tests passed.');
