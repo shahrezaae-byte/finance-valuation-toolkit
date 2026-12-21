@@ -148,10 +148,11 @@ function render() {
 }
 
 $('drivers').onsubmit = e => e.preventDefault();
-function setCase(name) {
+function setCase(name, persist = true) {
   for (const b of $('scenarios').children) b.setAttribute('aria-pressed', b.dataset.case === name);
   $('caseName').textContent = $('scenarios').querySelector('[aria-pressed=true]')?.textContent || 'Custom';
   render();
+  if (persist) saveDraft();
 }
 $('drivers').oninput = () => setCase('custom');
 for (const b of $('scenarios').children) b.onclick = () => {
@@ -191,3 +192,16 @@ $('export').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 render();
+
+function snapshot() {
+  const selectedCase = Array.from($('scenarios').children).find(b => b.getAttribute('aria-pressed') === 'true');
+  return { preset:selectedCase?.dataset.case || 'custom', inputs: assumptions() };
+}
+function validSnapshot(data) {
+  return data && ['base','slow','margin','custom'].includes(data.preset) && data.inputs &&
+    Object.keys(inputs).every(key => data.inputs[key] === null || Number.isFinite(data.inputs[key]));
+}
+const saveDraft = LocalModel.attach('nvidia-fy27', snapshot, data => {
+  for (const [key,input] of Object.entries(inputs)) input.value = data.inputs[key] ?? '';
+  setCase(data.preset, false);
+}, validSnapshot);

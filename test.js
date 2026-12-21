@@ -51,4 +51,45 @@ assert.equal(runCase({wacc:3}).ev,undefined);
 assert.throws(()=>runCase({debtFlow:-7000}),/repayments/);
 assert.throws(()=>runCase({growth:NaN}),/numbers/);
 assert.throws(()=>runCase({fade:40}),/growth/);
-console.log('All calculator and NVIDIA model tests passed.');
+
+// A 75/25 market-value mix, 10% cost of equity, 6% coupon and 20% tax.
+const capital = {...a, tax:20, debtWeight:25, riskFree:4, premium:5, beta:1.2, debtCost:6};
+const cost = m.wacc(capital);
+near(cost.equityCost,10);
+near(cost.afterTax,4.8);
+near(cost.rate,8.7);
+near(m.wacc({...capital,debtWeight:0}).rate,10);
+near(m.wacc({...capital,debtWeight:100}).rate,4.8);
+assert.throws(()=>m.wacc({...capital,debtWeight:101}));
+near(m.value(capital).ev,160/0.087);
+near(m.value({...capital,manual:true,beta:0}).ev,1600);
+assert.ok(m.value({...capital,beta:1.4}).ev < m.value(capital).ev);
+assert.throws(()=>m.value({...capital,terminalGrowth:9}));
+assert.throws(()=>m.value({...capital,margin:-10}));
+
+const adjustments = {...a,investments:80,preferred:30,minority:25,leases:40,claims:10};
+const adjusted = m.forecast(adjustments);
+near(adjusted.ev,1500);
+near(adjusted.equity,1375);
+near(adjusted.perShare,13.75);
+assert.throws(()=>m.forecast({...adjustments,leases:-1}));
+const comparison = m.multiples({...adjustments,ebitda:150,evMultiple:10,netIncome:100,peMultiple:14});
+near(comparison.evPerShare,13.75);
+near(comparison.pePerShare,14);
+
+const peerInput = {name:'Industrial',cap:100,debt:50,cash:10,extra:20,ebitda:20,earnings:5};
+assert.deepEqual(m.peer(peerInput),{ev:160,multiple:8,pe:20});
+assert.equal(m.peer({...peerInput,ebitda:0}).multiple,null);
+assert.equal(m.peer({...peerInput,earnings:-4}).pe,null);
+assert.equal(m.peer({...peerInput,cap:null}).invalid,true);
+assert.deepEqual(m.stats([null,12,8,9,-4,0]),{min:8,max:12,n:3,median:9});
+assert.equal(m.stats([6,7,15,30]).median,11);
+assert.equal(m.stats([null,NaN,0]).n,0);
+
+const storage = require('./storage.js');
+const saved = storage.encode('valuation',capital);
+assert.deepEqual(storage.decode('valuation',saved,x=>x.beta>0),capital);
+assert.throws(()=>storage.decode('nvidia-fy27',saved,()=>true));
+assert.throws(()=>storage.decode('valuation',saved,()=>false));
+assert.throws(()=>storage.decode('valuation','broken',()=>true));
+console.log('Calculator, NVIDIA, WACC, bridge, peer and file tests passed.');

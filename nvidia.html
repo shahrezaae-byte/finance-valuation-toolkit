@@ -27,6 +27,12 @@
   </div>
 </header>
 <main>
+  <div class="controls">
+    <button id="saveModel">Save model</button>
+    <button id="pickModel">Load model</button>
+    <input type="file" accept=".json" id="loadModel" hidden>
+    <small id="saveStatus" role="status"></small>
+  </div>
   <section>
     <p class="tag">01 &nbsp; / &nbsp; Operating scenarios</p>
     <h2>What if collections slow down?</h2>
@@ -67,10 +73,11 @@
     <p>NVIDIA guided to $130B of Q4 revenue (±3%), a 71–72% GAAP gross margin and about $11B in operating expenses. The quarter includes an extra week. The model uses the midpoints and applies a 17% tax assumption to positive pretax income. NVIDIA’s 16–18% outlook covers the full year and excludes discrete items.</p>
     <p>The model holds securities and most other balances flat, assumes no further investment gains or acquisitions, and retains surplus cash without interest. This can produce large cash balances. Debt changes represent net financing after refinancing. The model flags funding gaps and does not borrow to fill them.</p>
     <p><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA earnings release · 17 Nov 2026 ↗</a> &nbsp; <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">SEC Form 10-Q ↗</a> &nbsp; <a href="NVIDIA.md">Case study &amp; formulas ↗</a></p>
-    <small>Educational scenario as of 21 Dec 2026. The editable forecasts are independent estimates. Refresh to reset inputs.</small>
+    <small>Educational scenario as of 21 Dec 2026. The editable forecasts are independent estimates. Choose Base case to reset inputs.</small>
   </section>
 </main>
 <script src="nvda.js"></script>
+<script src="storage.js"></script>
 <script src="case.js"></script>
 </body>
 </html>

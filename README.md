@@ -1,8 +1,45 @@
 # Finance Valuation Toolkit
 
-[Read the NVIDIA case study](NVIDIA.md) · [Download the toolkit](https://github.com/shahrezaae-byte/finance-valuation-toolkit/archive/refs/heads/main.zip)
+[Download the toolkit](https://github.com/shahrezaae-byte/finance-valuation-toolkit/archive/refs/heads/main.zip) · [Read the NVIDIA case study](NVIDIA.md)
 
-Unzip the project and open `index.html` in a browser. Select **NVIDIA · Three-statement case study** to explore the linked model, or use the standalone calculators below. No server, dependencies or API key required. Refreshing resets assumptions.
+Extract the ZIP and open `index.html` in a modern browser. The toolkit runs locally with no server, API keys, or external libraries. The main workspace starts with fictional companies. The separate NVIDIA model uses reported data and illustrative projections.
+
+## Run a valuation
+
+1. Enter the target, currency, unit scale, period and source notes. Use the same scale for money and shares. For example, USD millions divided by millions of shares gives USD per share.
+2. Compare **Bear**, **Base** and **Bull**. Each keeps its own forecast inputs and WACC settings. Starting revenue, bridge amounts, diluted shares and peer analysis belong to the same target across all cases.
+3. Test a driver. The number below it estimates the change in the active case's value per share if only that input increases. Rates move by one percentage point, beta by 0.1, and amounts by one model unit. These individual changes do not sum to a scenario difference.
+4. Review the enterprise or per-share heatmap. It varies WACC and terminal growth by up to two percentage points in each direction. The outline marks the active inputs. Invalid cells show a dash.
+5. Enter normalized peer data, choose multiples, and check the target valuation against the DCF. Inspect the checks, especially missing inputs, case order and terminal value concentration.
+
+### Cost of capital and cash flows
+
+The calculator uses CAPM cost of equity = risk-free rate + levered beta × equity risk premium. WACC weights that rate by the market equity share and pre-tax debt cost × (1 − tax rate) by the market debt share. Input tax affects both EBIT taxes and the interest tax shield. Manual mode fixes the discount rate and disables the CAPM inputs. The market debt weight is independent of the bridge's debt amount.
+
+Five annual forecasts use constant growth, margin and reinvestment ratios. EBIT already includes D&A. Unlevered cash flow equals EBIT less taxes on positive EBIT, plus D&A, less capex and the increase in operating working capital. The latter three inputs are percentages of each forecast year's revenue. A negative change in working capital releases cash.
+
+Discount each flow at year-end. Terminal value at year five equals final FCF × (1 + perpetual growth) ÷ (WACC − perpetual growth). The model requires positive terminal FCF and positive WACC above growth. Terminal contributions above 80% trigger a review flag. That threshold is an illustrative convention.
+
+### Common equity bridge
+
+Start with enterprise value. Add excess cash and non-operating investments. Deduct debt, preferred equity, noncontrolling interests, incremental lease obligations and other claims. Enter each item as a positive amount and count it once. Align lease treatment with the operating cash flows. Divide by diluted shares to obtain equity value per share.
+
+The standalone book balance check is independent of this bridge. It tests the accounting equation within 0.005 model units. A passing check does not establish that the inputs are correct.
+
+### Comparable companies
+
+Add up to 50 peers. Use the same reporting period and consistent accounting policies, particularly for lease expense, restructuring items and noncontrolling interests. Record the rationale, normalization and source for each peer.
+
+- Peer EV equals market cap + debt + other net claims − cash. Other net claims may be negative for surplus investments.
+- EV/EBITDA and price/earnings use positive numerators and denominators. Incomplete and excluded rows do not enter the statistics. A loss can disqualify P/E while EV/EBITDA remains usable.
+- Each multiple has its own minimum, median, maximum and count. Even samples average the middle two. Outliers stay in the sample unless you deselect **Include**. Document that choice.
+- Select a statistic or type a custom multiple for each method. Target EBITDA produces EV, which passes through the common equity bridge. Target earnings available to common shareholders produce common equity directly.
+
+## Save, reopen and present
+
+- **Save model** writes an editable JSON snapshot. **Load model** replaces the current inputs with a compatible snapshot. Use the same page that created it. The workspace and NVIDIA case each keep one separate browser draft when local storage is available. Browser settings, private sessions and local file paths may affect draft persistence. Keep a file for each version you need.
+- **Export summary** on the main page creates a self-contained HTML report with charts, assumptions, scenarios, equity bridge, peer data, sources and checks. Open it and print to PDF to share. Review any input flags first. A valid active DCF is required.
+- **Download forecast CSV** exports the selected five-year forecast. The NVIDIA page exports all statement tables in a single CSV. CSV and HTML files are snapshots. Keep the JSON to reopen the model.
 
 ## NVIDIA · Q3 FY2027
 
@@ -14,20 +51,6 @@ Why did $65.29B of net income produce $48.25B of operating cash flow? Start with
 
 The [interactive model](nvidia.html) runs locally. GitHub displays the HTML source. See [NVIDIA.md](NVIDIA.md) for the source data, assumptions and limitations.
 
-## Standalone calculators
-
-The calculators on the home page use fictional examples. The forecast is downloadable as CSV.
-
-- **Driver-based five-year forecast and DCF:** revenue, EBIT, cash taxes, D&A, capital expenditure, change in net working capital, unlevered free cash flow, enterprise value, equity bridge, implied value per diluted share, and WACC / terminal-growth sensitivity.
-- **Trading multiples:** a single EV / EBITDA and P / E indication, with separate enterprise and equity bridges.
-- **Balance sheet:** grouped asset and liability totals, equity, and an explicit accounting equation check.
-
-## Standalone calculator conventions
-
-Use one currency and consistent units for all amounts, including shares (for example, dollars in millions and shares in millions). Growth, margins, D&A, capex and working capital use the same assumptions in each of five years. D&A, capex and annual change in working capital are percentages of that year's revenue. Cash taxes equal the tax rate times positive EBIT; loss-year tax benefits are ignored. UFCF = EBIT − cash taxes + D&A − capex − change in NWC. Forecast FCF is discounted at year-end. Terminal value = year 5 UFCF × (1 + terminal growth) / (WACC − terminal growth), discounted five years. WACC must exceed terminal growth. Equity value = enterprise value + cash − debt; adjust manually for non-operating assets, leases, minority interests, preferred stock and other claims where appropriate. Negative FCF may yield negative terminal values and requires careful interpretation.
-
-The multiples tool is not a peer selection or normalization engine. Negative EBITDA or net income is permitted mathematically but often makes conventional multiples unsuitable. The balance-sheet check is not an audit or an integrated three-statement forecast. No live company data, sources, historical filings, debt schedules, interest expense, deferred taxes, mid-year convention, or automatic WACC calculation are included. Verify inputs and accounting treatment independently before using outputs in decisions. This is an educational tool, not financial advice.
-
 ## Test
 
-Run `node test.js` with Node.js 18 or later. This runs the original calculator tests plus the NVIDIA benchmarks, scenario checks, financing and accounting tests.
+Run `node test.js` with Node.js 18 or later. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, NVIDIA statement reconciliation and scenario behaviour.
