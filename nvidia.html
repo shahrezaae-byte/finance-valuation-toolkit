@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVIDIA · Earnings and cash flow | Finance Valuation Toolkit</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header>
+  <nav><a href="index.html">← Finance Valuation Toolkit</a><a href="#sources">Sources &amp; method ↓</a></nav>
+  <div class="intro">
+    <div>
+      <p class="tag">NVIDIA &nbsp; / &nbsp; NVDA &nbsp; · &nbsp; Q3 FY2027</p>
+      <h1>How much of NVIDIA’s profit turned into cash?</h1>
+      <p class="lede">NVIDIA more than doubled quarterly revenue to $115.8B. For every dollar of net income, the business generated 74 cents of operating cash flow.</p>
+    </div>
+    <div class="bridge">
+      <p class="tag">Quarter ended 25 Oct 2026 · reported</p>
+      <div>Net income <b>$65.29B</b></div>
+      <div>Net non-cash adjustments <b>+$2.56B</b></div>
+      <div>Receivables and inventory <b>−$26.20B</b></div>
+      <div>Other operating balances <b>+$6.61B</b></div>
+      <div class="sum">Operating cash flow <b>$48.25B</b></div>
+      <small>Figures are rounded. <a href="#sources">View sources</a></small>
+    </div>
+  </div>
+</header>
+<main>
+  <section>
+    <p class="tag">01 &nbsp; / &nbsp; Operating scenarios</p>
+    <h2>What if collections slow down?</h2>
+    <p>Receivables absorbed $18.05B in Q3. Test what happens if customers take 10 more days to pay, then compare that with a decline in gross margin. Each preset starts from the base case.</p>
+    <div class="controls" id="scenarios">
+      <button data-case="base" aria-pressed="true">Base case</button>
+      <button data-case="slow" aria-pressed="false">10 more collection days</button>
+      <button data-case="margin" aria-pressed="false">Margin down 3 points</button>
+    </div>
+    <p id="insight" aria-live="polite"></p>
+    <div id="overview"></div>
+    <details id="assumptions">
+      <summary>Adjust assumptions <span id="caseName">Base case</span></summary>
+      <p>NVIDIA’s Q4 outlook sets the first three defaults. All other inputs are illustrative. Annual growth fades by a fixed number of percentage points each year. Changes apply from Q4 unless labelled otherwise.</p>
+      <form id="drivers"></form>
+    </details>
+    <p id="error" role="alert"></p>
+  </section>
+  <section id="statements">
+    <div class="row"><p class="tag">02 &nbsp; / &nbsp; Three-statement model</p>
+      <button id="export">Download all tables ↓ CSV</button>
+    </div>
+    <h2>Follow the cash through the statements</h2>
+    <p>USD millions · A = actual, E = estimate. FY27E combines nine reported months and the estimated fourth quarter. Q4 and FY27 close on the same date. Expenses are positive on the income statement. Cash outflows appear in parentheses.</p>
+    <div id="status" role="status"></div>
+    <div class="controls" id="views"></div>
+    <div id="sheet"></div>
+  </section>
+  <section>
+    <p class="tag">03 &nbsp; / &nbsp; Valuation</p>
+    <h2>From operating profit to enterprise value</h2>
+    <p>As of estimated FY27 year-end, discount FY28–32 unlevered cash flows at year-end. Stock compensation remains an economic expense. The terminal calculation grows FY32 cash flow at a constant rate.</p>
+    <div id="valuation"></div>
+  </section>
+  <section id="sources">
+    <p class="tag">04 &nbsp; / &nbsp; Research notes</p>
+    <h2>What the forecast assumes</h2>
+    <p>NVIDIA guided to $130B of Q4 revenue (±3%), a 71–72% GAAP gross margin and about $11B in operating expenses. The quarter includes an extra week. The model uses the midpoints and applies a 17% tax assumption to positive pretax income. NVIDIA’s 16–18% outlook covers the full year and excludes discrete items.</p>
+    <p>The model holds securities and most other balances flat, assumes no further investment gains or acquisitions, and retains surplus cash without interest. This can produce large cash balances. Debt changes represent net financing after refinancing. The model flags funding gaps and does not borrow to fill them.</p>
+    <p><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA earnings release · 17 Nov 2026 ↗</a> &nbsp; <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">SEC Form 10-Q ↗</a> &nbsp; <a href="NVIDIA.md">Case study &amp; formulas ↗</a></p>
+    <small>Educational scenario as of 21 Dec 2026. The editable forecasts are independent estimates. Refresh to reset inputs.</small>
+  </section>
+</main>
+<script src="nvda.js"></script>
+<script src="case.js"></script>
+</body>
+</html>
