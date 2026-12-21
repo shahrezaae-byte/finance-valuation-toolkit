@@ -1,0 +1,40 @@
+#import { border:0 }
+.upload,.pdfGrid { display:grid; grid-template-columns:1.15fr 1fr; gap:30px; margin-bottom:24px }
+#drop { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; padding:26px; background:#e7efe6; border:2px dashed #94ad9e; border-radius:16px; text-align:center }
+#drop.over { background:#d6f390 }
+#drop b { font-size:20px }
+#drop span,#cards span { font-size:13px; color:#416358 }
+main button { background:var(--ink); color:white; border:0 }
+button#clear,button#template,button[aria-pressed=false] { background:white; color:var(--ink); border:1px solid var(--rule) }
+#labels { grid-template-columns:repeat(3,minmax(0,1fr)) }
+textarea { width:100%; padding:14px; border:1px solid #b9ccc2; color:var(--ink); font:14px/1.6 monospace; margin-bottom:10px; resize:vertical; border-radius:6px }
+#notice:not(:empty),#entryStatus:not(:empty) { margin-top:14px; background:#fff4dc; color:#664211; padding:12px; border-radius:6px }
+#document { width:100% }
+.pdfGrid { grid-template-columns:2fr 1fr; margin-top:18px }
+iframe { width:100%; height:550px; border:1px solid var(--rule) }
+#entry { display:grid; gap:12px; align-content:start }
+#cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr)); gap:14px; margin:22px 0 }
+#cards strong { display:block; font-size:clamp(26px,3.2vw,42px); letter-spacing:-.04em }
+#cards article:first-child { color:#fff; background:var(--ink) }
+#cards article:first-child span { color:var(--mint) }
+#switch { margin:18px 0 }
+#chart { overflow-x:auto; width:100% }
+#chart svg { display:block; width:100%; min-width:630px; max-height:380px; fill:#48645f; font-size:13px; margin:auto }
+.key { display:flex; flex-wrap:wrap; gap:18px; font-size:13px; margin-top:10px }
+.key span:before { content:""; display:inline-block; width:11px; height:11px; margin-right:6px; background:#137561 }
+.key span:nth-child(2):before { background:#aa5412 }
+.key span:last-child:before { background:#e2ac69 }
+#summary { font-size:17px; color:var(--ink) }
+article { overflow-wrap:anywhere }
+#context,#notice { overflow-wrap:anywhere }
+@media(max-width:740px) {
+  .upload,.pdfGrid,#labels { grid-template-columns:1fr; gap:14px }
+  iframe { height:360px }
+  article,details { padding:14px }
+  #chart svg { min-width:580px }
+}
+@media print {
+  header,#import,#switch { display:none }
+  article { break-inside:avoid }
+  body { print-color-adjust:exact }
+}

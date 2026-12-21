@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Earnings Insights · Finance Valuation Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="earnings.css">
+</head>
+<body>
+<header>
+  <nav><a href="index.html">← Finance Valuation Toolkit</a><a href="nvidia.html">NVIDIA case study ↗</a></nav>
+  <div class="mast"><div><small>Quarterly research</small><h1>Earnings Insights</h1></div>
+    <div class="tools"><button id="demo">Try NVIDIA</button><button id="report" disabled>Export forecast ↓</button></div>
+  </div>
+  <div class="mast sub">Estimate the next fiscal quarter from one company’s reported earnings. Files stay in your browser.</div>
+</header>
+<main>
+  <section id="import">
+    <div class="upload">
+      <div>
+        <small>01 &nbsp; / &nbsp; Quarterly history</small>
+        <h2>Bring your numbers</h2>
+        <p>Use at least four consecutive quarters. Include <b>Quarter</b> and <b>EPS</b> or <b>Net Income</b>. Add <b>Revenue</b> for a sales estimate. Eight or more quarters unlock a historical error range.</p>
+        <div class="tools"><button id="template">Download CSV template</button><button id="paste">Paste a table</button><button id="clear">Clear</button></div>
+      </div>
+      <div id="drop">
+        <b>Drop quarterly CSV files here</b>
+        <span>Combine multiple files for one company</span>
+        <button id="choose">Choose CSV or TSV</button>
+        <input hidden type="file" id="files" accept=".csv,.tsv,.txt" multiple>
+      </div>
+    </div>
+    <div class="fields" id="labels">
+      <label>Company or ticker<input id="company" maxlength="90" placeholder="Company name"></label>
+      <label>Currency and scale<input id="units" maxlength="60" placeholder="e.g. USD millions"></label>
+      <label>EPS basis<select id="basis"><option>Diluted EPS</option><option>Basic EPS</option><option>Adjusted EPS</option><option>EPS as supplied</option></select></label>
+    </div>
+    <details id="editor">
+      <summary>Review or paste quarterly data</summary>
+      <p>Paste cells from Excel or Sheets with headers. Use quarterly figures, one currency and the same accounting basis throughout. Adjust historical EPS for splits. Use a decimal point, parentheses for losses and no scale suffixes. Omit unused columns.</p>
+      <textarea id="history" aria-label="Quarterly data" spellcheck="false" rows="7" maxlength="1000000" placeholder="Quarter,Revenue,Net Income,EPS&#10;2025 Q1,1250,110,0.85"></textarea>
+      <button id="calculate">Calculate forecast</button>
+    </details>
+    <details id="pdf">
+      <summary>Working from a PDF earnings report?</summary>
+      <p>Open a local PDF and enter its three-month results alongside it. Each entry adds one row to the table above. Use the same fields for every report. This viewer requires manual entry.</p>
+      <input type="file" id="document" accept=".pdf,application/pdf" aria-label="Open local PDF">
+      <div class="pdfGrid">
+        <iframe hidden id="viewer" title="Quarterly report preview"></iframe>
+        <form id="entry">
+          <label>Fiscal quarter<input id="quarter" placeholder="FY2025 Q1" required></label>
+          <label>Revenue<input id="revenue" placeholder="Optional"></label>
+          <label>Net income<input id="income"></label>
+          <label>EPS<input id="eps"></label>
+          <button>Add quarter</button>
+          <button type="button" id="run">Calculate forecast</button>
+          <div id="entryStatus" role="status"></div>
+        </form>
+      </div>
+    </details>
+    <div id="notice" role="status"></div>
+  </section>
+  <section id="results" hidden>
+    <small id="context"></small><h2 id="heading"></h2>
+    <div id="cards"></div>
+    <p id="summary"></p>
+    <div class="tools" id="switch"></div>
+    <article>
+      <h3 id="chartTitle"></h3>
+      <div id="chart"></div>
+      <div class="key"><span>Reported</span><span>Next-quarter estimate</span><span id="rangeLabel">± historical mean absolute error</span></div>
+    </article>
+    <div class="split">
+      <article><h3>What drives the estimate?</h3><div id="drivers"></div></article>
+      <article><h3>How well did it work?</h3><div id="accuracy"></div></article>
+    </div>
+    <details><summary>Reported history and past forecasts</summary><div id="records"></div></details>
+    <p id="sampleNote" hidden>NVIDIA example · Quarterly GAAP results through 25 October 2026, in USD millions except diluted EPS. The historical model excludes the extra week in Q4 FY27 and management guidance. <a href="EARNINGS.md">Sources and comparison</a></p>
+  </section>
+  <section>
+    <small>Method</small><h2>How to read the forecast</h2>
+    <p>Each estimate averages two views. The first adds the median of the last three quarterly changes to the latest result. The second starts with the same quarter a year earlier and adds the median of up to four recent year-over-year changes. With just four rows, the second view uses last year’s figure unchanged.</p>
+    <p>For up to eight previous quarters, the model estimates each result using only earlier reports. The range is one mean absolute error on either side of the estimate when at least four tests are available. It has no guaranteed probability of covering future earnings. Revenue is floored at zero.</p>
+    <p>Each metric is projected independently. The model cannot anticipate guidance changes, acquisitions, one-time charges or changes in share count. Treat its output as a historical baseline. <a href="EARNINGS.md">Read the guide</a></p>
+  </section>
+</main>
+<script src="storage.js"></script>
+<script src="earnings-model.js"></script>
+<script src="earnings.js"></script>
+</body></html>

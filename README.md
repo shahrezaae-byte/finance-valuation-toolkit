@@ -4,6 +4,12 @@
 
 Extract the ZIP and open `index.html` in a modern browser. The toolkit runs locally with no server, API keys, or external libraries. The main workspace starts with fictional companies. The separate NVIDIA model uses reported data and illustrative projections.
 
+## Estimate next-quarter earnings
+
+Choose **Earnings Insights** from the home page or open `earnings.html`. Select **Try NVIDIA** for a worked example, or upload CSV/TSV results for one company. Paste spreadsheet cells or use the PDF viewer to transcribe figures. Include Quarter and EPS or Net Income. Revenue is optional. Four consecutive quarters are required and eight unlock a historical error range.
+
+Explore each measure, compare historical forecast errors with repeating the previous quarter, and download the results as CSV. [Read the import guide, formulas and NVIDIA data sources](EARNINGS.md).
+
 ## Run a valuation
 
 1. Enter the target, currency, unit scale, period and source notes. Use the same scale for money and shares. For example, USD millions divided by millions of shares gives USD per share.
@@ -37,7 +43,7 @@ Add up to 50 peers. Use the same reporting period and consistent accounting poli
 
 ## Save, reopen and present
 
-- **Save model** writes an editable JSON snapshot. **Load model** replaces the current inputs with a compatible snapshot. Use the same page that created it. The workspace and NVIDIA case each keep one separate browser draft when local storage is available. Browser settings, private sessions and local file paths may affect draft persistence. Keep a file for each version you need.
+- **Save model** writes an editable JSON snapshot. **Load model** replaces the current inputs with a compatible snapshot. Use the same page that created it. Earnings Insights keeps uploaded results in memory only. The valuation workspace and NVIDIA case each keep one separate browser draft when local storage is available. Browser settings, private sessions and local file paths may affect draft persistence. Keep a file for each version you need.
 - **Export summary** on the main page creates a self-contained HTML report with charts, assumptions, scenarios, equity bridge, peer data, sources and checks. Open it and print to PDF to share. Review any input flags first. A valid active DCF is required.
 - **Download forecast CSV** exports the selected five-year forecast. The NVIDIA page exports all statement tables in a single CSV. CSV and HTML files are snapshots. Keep the JSON to reopen the model.
 
@@ -53,4 +59,4 @@ The [interactive model](nvidia.html) runs locally. GitHub displays the HTML sour
 
 ## Test
 
-Run `node test.js` with Node.js 18 or later. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, NVIDIA statement reconciliation and scenario behaviour.
+Run `node test.js` with Node.js 18 or later. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour.
