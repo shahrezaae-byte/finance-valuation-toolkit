@@ -11,7 +11,7 @@
 <header>
   <nav><a href="index.html">← Finance Valuation Toolkit</a><a href="nvidia.html">NVIDIA case study ↗</a></nav>
   <div class="mast"><div><small>Quarterly research</small><h1>Earnings Insights</h1></div>
-    <div class="tools"><button id="demo">Try NVIDIA</button><button id="report" disabled>Export forecast ↓</button></div>
+    <div class="tools"><a href="#tracker" style="color:var(--mint)">Surprise tracker</a><button id="demo">Try NVIDIA</button><button id="report" disabled>Export forecast ↓</button></div>
   </div>
   <div class="mast sub">Estimate the next fiscal quarter from one company’s reported earnings. Files stay in your browser.</div>
 </header>
@@ -64,6 +64,7 @@
   <section id="results" hidden>
     <small id="context"></small><h2 id="heading"></h2>
     <div id="cards"></div>
+    <button id="lockForecast">Save selected forecast to tracker</button>
     <p id="summary"></p>
     <div class="tools" id="switch"></div>
     <article>
@@ -78,6 +79,28 @@
     <details><summary>Reported history and past forecasts</summary><div id="records"></div></details>
     <p id="sampleNote" hidden>NVIDIA example · Quarterly GAAP results through 25 October 2026, in USD millions except diluted EPS. The historical model excludes the extra week in Q4 FY27 and management guidance. <a href="EARNINGS.md">Sources and comparison</a></p>
   </section>
+  <section id="tracker">
+    <small>Forecast history</small><h2>Earnings surprise tracker</h2>
+    <p>Save a forecast above or enter one below. Add the actual when earnings arrive. Match the company, quarter, units and EPS basis. Blanks stay pending. Summary errors are grouped by company, measure and units.</p>
+    <div class="tools"><button id="saveModel">Save tracker</button><button id="pickModel">Load tracker</button>
+      <input type="file" id="loadModel" hidden accept=".json"><button id="match">Match uploaded actuals</button></div>
+    <p id="saveStatus" role="status"></p>
+    <form id="manualForecast">
+      <div class="fields">
+        <label>Company or ticker<input id="logName" required maxlength="90"></label>
+        <label>Fiscal quarter<input id="logPeriod" required placeholder="FY2027 Q1"></label>
+        <label>Measure<select id="logMetric"><option>Diluted EPS</option><option>Basic EPS</option><option>Adjusted EPS</option><option>EPS as supplied</option><option>Net income</option><option>Revenue</option></select></label>
+        <label>Currency and scale<input id="logUnits" required maxlength="60" placeholder="USD millions"></label>
+        <label>Forecast<input id="logEstimate" type="number" step="any" required></label>
+        <label>Actual, if known<input id="logActual" type="number" step="any"></label>
+      </div>
+      <button>Add forecast</button>
+    </form>
+    <div id="logMessage" role="status"></div>
+    <div id="logTable"></div>
+    <div id="logSummary"></div>
+    <p>Surprise is actual less forecast divided by the absolute forecast. Zero forecasts show only the amount. MAE is mean absolute error. Bias is average actual less forecast. Matching fills pending rows from the calculated history only.</p>
+  </section>
   <section>
     <small>Method</small><h2>How to read the forecast</h2>
     <p>Each estimate averages two views. The first adds the median of the last three quarterly changes to the latest result. The second starts with the same quarter a year earlier and adds the median of up to four recent year-over-year changes. With just four rows, the second view uses last year’s figure unchanged.</p>
@@ -88,4 +111,5 @@
 <script src="storage.js"></script>
 <script src="earnings-model.js"></script>
 <script src="earnings.js"></script>
+<script src="tracker.js"></script>
 </body></html>

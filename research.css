@@ -1,0 +1,45 @@
+#workspaceMenu { display:flex; flex-wrap:wrap; margin:22px 0 0; gap:5px; border-bottom:1px solid #cad9d0 }
+#workspaceMenu a { padding:13px 14px; border-radius:8px 8px 0 0; color:#49615f; text-decoration:none; font-size:14px; font-weight:650 }
+#workspaceMenu a:hover { background:#e0eae3 }
+#workspaceMenu a[aria-current] { color:white; background:var(--teal) }
+#metadata { margin-top:20px }
+.marketLine { display:flex; gap:18px; align-items:center; flex-wrap:wrap; font-size:14px }
+.marketLine .fields { display:block; margin:0; width:min(230px,100%) }
+.marketLine a { margin-left:auto }
+.workspace { margin-top:22px }
+#memo { grid-template-columns:repeat(2,minmax(0,1fr)) }
+textarea { padding:12px; font:15px/1.5 system-ui; color:#145987; width:100%; border-radius:8px; border:1px solid #b9ccc2; resize:vertical }
+#thesisDraft { margin:16px 0; border-left:5px solid #0c6d5a; overflow-wrap:anywhere; padding:clamp(16px,3vw,36px) }
+#thesisDraft p { white-space:pre-wrap; margin-bottom:12px }
+.primary { background:var(--teal); color:white; border:1px solid var(--teal) }
+#distribution,#filingStatus:not(:empty),#excelStatus:not(:empty) { margin-top:18px }
+#distribution .bar span { width:34%; max-width:185px }
+#distribution .bar strong { min-width:90px }
+#distribution .bar i { background:#297965 }
+#distribution .bar.below i { background:#a15931 }
+#distribution .bar.cross i { background:#54768e }
+#lookup { align-items:end }
+#lookup label { display:grid; gap:5px }
+#factsFile { max-width:100% }
+#statements { overflow-wrap:anywhere }
+#statements details { font-size:14px }
+#statements details td { white-space:normal; overflow-wrap:anywhere }
+#statements h3 { margin-bottom:8px }
+#priceNote,#excelStatus { color:#3b6055 }
+@media(max-width:700px) {
+  #workspaceMenu { display:grid; grid-template-columns:1fr 1fr; padding-bottom:8px }
+  #workspaceMenu a { padding:9px; font-size:13px; border-radius:7px }
+  .marketLine { gap:10px }
+  .marketLine a { margin-left:0 }
+  #memo { grid-template-columns:1fr }
+  #distribution .bar { gap:5px; font-size:12px }
+  #distribution .bar strong { min-width:64px }
+  #distribution article { padding:12px }
+}
+
+#activeName { overflow-wrap:anywhere; font-weight:650; color:var(--teal) }
+body[data-workspace=valuation] #activeName,
+body:not([data-workspace=valuation]) :is(#metadata,#intro),
+body[data-workspace=filings] :is(.marketLine,#choices,#overview) { display:none }
+#ranges { grid-template-columns:repeat(5,minmax(0,1fr)) }
+@media(max-width:850px) { #ranges { grid-template-columns:repeat(2,minmax(0,1fr)) } }

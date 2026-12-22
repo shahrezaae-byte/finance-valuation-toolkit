@@ -29,13 +29,11 @@ const FinanceModel = (() => {
     return {equity, perShare:equity / shares};
   }
 
-  function forecast(a) {
-    const {revenue, growth, margin, tax, da, capex, nwc, wacc, terminalGrowth} = a;
-    check([revenue, growth, margin, tax, da, capex, nwc, wacc, terminalGrowth]);
-    if (revenue <= 0 || growth <= -100 || terminalGrowth <= -100 || tax < 0 || tax > 100 || da < 0 || capex < 0)
+  function operations(a) {
+    const {revenue, growth, margin, tax, da, capex, nwc} = a;
+    check([revenue, growth, margin, tax, da, capex, nwc]);
+    if (revenue <= 0 || growth <= -100 || tax < 0 || tax > 100 || da < 0 || capex < 0)
       throw Error('Use positive revenue, growth above −100%, tax of 0–100% and nonnegative D&A and capex.');
-    if (wacc <= 0 || wacc <= terminalGrowth)
-      throw Error('WACC must be positive and higher than terminal growth.');
     let rev = revenue;
     const rows = [];
     for (let year = 1; year <= 5; year++) {
@@ -47,8 +45,17 @@ const FinanceModel = (() => {
       const change = rev * nwc / 100;
       const fcf = ebit - taxes + dep - spend - change;
       rows.push({year, revenue:rev, ebit, tax:taxes, da:dep, capex:spend, nwc:change,
-        fcf, discounted:fcf / (1 + wacc / 100) ** year});
+        fcf});
     }
+    check(rows.flatMap(Object.values), 'Forecast exceeds numeric limits.');
+    return rows;
+  }
+  function forecast(a) {
+    const {wacc, terminalGrowth} = a;
+    check([wacc, terminalGrowth]);
+    if (wacc <= 0 || wacc <= terminalGrowth || terminalGrowth <= -100)
+      throw Error('WACC must be positive and higher than terminal growth. Growth must exceed −100%.');
+    const rows = operations(a).map(row => ({...row, discounted:row.fcf / (1 + wacc / 100) ** row.year}));
     const pv = rows.reduce((sum, row) => sum + row.discounted, 0);
     const terminalFcf = rows[4].fcf * (1 + terminalGrowth / 100);
     if (terminalFcf <= 0) throw Error('A perpetual growth DCF needs positive terminal free cash flow.');
@@ -89,6 +96,6 @@ const FinanceModel = (() => {
     const difference = assets-liabilities-a.equity;
     return {assets, liabilities, equity:a.equity, difference, balanced:Math.abs(difference)<0.005};
   }
-  return {wacc, bridge, forecast, value, stats, peer, multiples, balance};
+  return {wacc, bridge, operations, forecast, value, stats, peer, multiples, balance};
 })();
 if (typeof module !== 'undefined') module.exports = FinanceModel;

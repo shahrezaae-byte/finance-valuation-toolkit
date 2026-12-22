@@ -2,7 +2,36 @@
 
 [Download the toolkit](https://github.com/shahrezaae-byte/finance-valuation-toolkit/archive/refs/heads/main.zip) · [Read the NVIDIA case study](NVIDIA.md)
 
-Extract the ZIP and open `index.html` in a modern browser. The toolkit runs locally with no server, API keys, or external libraries. The main workspace starts with fictional companies. The separate NVIDIA model uses reported data and illustrative projections.
+Extract the ZIP and open `index.html` in a modern browser. Models, simulations, reports and Excel exports run locally with no installation. Live SEC retrieval uses an optional Node.js helper. The main workspace starts with fictional companies. The separate NVIDIA model uses reported data and illustrative projections.
+
+## Explore the toolkit
+
+| Workspace | What to try |
+| --- | --- |
+| Valuation | Build a DCF, calculate WACC, compare peers and reconcile the equity bridge. |
+| Reverse DCF & simulation | Enter a price, solve for implied growth and run 10,000 seeded valuations. Download the underlying draws. |
+| LBO & M&A | Compare sponsor returns, interest and debt paydown. Test whether a purchase increases buyer EPS. |
+| Health & allocation | Review liquidity, leverage and margins. Split spare cash between dividends, repurchases, new investments and debt repayment. |
+| SEC filings | Look up a ticker or CIK, inspect three years of selected annual statement items and start a model from the most recent year. |
+| Investment thesis | Combine scenarios, market expectations and risk checks with your own evidence and dated catalysts. Download a text draft. |
+| Earnings Insights | Forecast the next quarter. Save estimates to the surprise tracker, add actuals and review accuracy. |
+| Excel | Export an editable workbook with formulas for the target, DCF cases and supported transaction and allocation models. |
+
+**Try the example.** Keep the fictional market price of 18.00 and the Base case. The DCF produces 16.46 per share at 5% annual growth. Open **Reverse DCF & simulation** to see the 6.91% growth implied by the price. Run the simulation, then open **Investment thesis** to see the range incorporated into the draft.
+
+[Model assumptions, limitations and export guide](RESEARCH.md)
+
+### Optional live SEC lookup
+
+Install Node.js 18 or later. In the extracted folder run the following command.
+
+```sh
+node server.js
+```
+
+Enter a name and contact email when prompted for the SEC request header. Open [the local SEC workspace](http://127.0.0.1:8765/#filings), enter a ticker such as NVDA or a numeric CIK, and choose **Retrieve statements**. Stop the helper with Ctrl+C. The local server and the file you opened directly have separate browser storage. Use **Save model** to move between them.
+
+For offline use, open **SEC filings** in the extracted toolkit and choose a saved [SEC Company Facts JSON file](https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json). The importer supports selected annual US GAAP facts in USD. Review the mapping and all forward assumptions before drawing conclusions.
 
 ## Estimate next-quarter earnings
 
@@ -43,8 +72,8 @@ Add up to 50 peers. Use the same reporting period and consistent accounting poli
 
 ## Save, reopen and present
 
-- **Save model** writes an editable JSON snapshot. **Load model** replaces the current inputs with a compatible snapshot. Use the same page that created it. Earnings Insights keeps uploaded results in memory only. The valuation workspace and NVIDIA case each keep one separate browser draft when local storage is available. Browser settings, private sessions and local file paths may affect draft persistence. Keep a file for each version you need.
-- **Export summary** on the main page creates a self-contained HTML report with charts, assumptions, scenarios, equity bridge, peer data, sources and checks. Open it and print to PDF to share. Review any input flags first. A valid active DCF is required.
+- **Save model** writes an editable JSON snapshot. **Load model** replaces the current inputs with a compatible snapshot. Use the same page that created it. Earnings Insights keeps raw uploads in memory. Its surprise tracker saves selected records separately. The valuation workspace and NVIDIA case each keep one separate browser draft when local storage is available. Browser settings, private sessions and local file paths may affect draft persistence. Keep a file for each version you need.
+- **Export summary** on the main page creates a self-contained HTML report with charts, assumptions, scenarios, equity bridge, peer data, sources, checks, research results and thesis. Run the simulation first to include its distribution. Open it and print to PDF to share. Review any input flags first. A valid active DCF is required.
 - **Download forecast CSV** exports the selected five-year forecast. The NVIDIA page exports all statement tables in a single CSV. CSV and HTML files are snapshots. Keep the JSON to reopen the model.
 
 ## NVIDIA · Q3 FY2027
@@ -59,4 +88,4 @@ The [interactive model](nvidia.html) runs locally. GitHub displays the HTML sour
 
 ## Test
 
-Run `node test.js` with Node.js 18 or later. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour.
+Run `node test.js` with Node.js 18 or later. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour. Research tests cover reverse pricing, simulation reproducibility, transactions, health checks, allocation, earnings surprises, workbook structure and mocked SEC responses. They need no SEC credentials or internet connection.

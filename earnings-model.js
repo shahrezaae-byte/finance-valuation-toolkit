@@ -148,6 +148,6 @@ const Earnings = (() => {
     }
     return result;
   }
-  return {sample,metrics,label,parse,combine,csv,analyze};
+  return {sample,metrics,label,period,parse,combine,csv,analyze};
 })();
 if (typeof module !== 'undefined') module.exports = Earnings;

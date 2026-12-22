@@ -95,3 +95,4 @@ assert.throws(()=>storage.decode('valuation','broken',()=>true));
 console.log('Calculator, NVIDIA, WACC, bridge, peer and file tests passed.');
 
 require('./earnings-test.js');
+require('./research-test.js');

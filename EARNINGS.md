@@ -27,6 +27,14 @@ Quarter and at least one earnings measure (EPS or net income) are required. Drop
 
 Input history stays in page memory. Reloading clears the analysis. **Export forecast** saves a CSV with the assumptions, estimates, input values and backtest results. Retain the original source table to run the analysis again.
 
+## Track earnings surprises
+
+1. Calculate a forecast and choose the measure you want to follow. Supply the company name, units and EPS basis. Click **Save selected forecast to tracker**. You can also type an estimate and fiscal quarter directly into the tracker.
+2. Enter a reported result in the Actual column, or calculate an updated series and select **Match uploaded actuals**. Matching requires the same company name, measure, units and fiscal quarter. It fills pending entries only. Verify splits and restatements yourself.
+3. Review results for each company, measure and unit combination. A positive difference is a beat. Surprise percentage equals 100 × (actual − forecast) ÷ |forecast|. A zero forecast gives no percentage. MAE averages absolute differences, while bias averages signed differences. Pending rows do not affect either statistic.
+
+The tracker holds up to 500 records and one estimate per matching key. Save and load its JSON separately from valuation snapshots. Browser storage can be cleared and saved records are editable. Treat the log as a personal record of your estimates. Clearing the quarterly editor does not erase the log.
+
 ## Estimate and evaluate
 
 Each available metric uses the same fixed procedure independently. Absolute changes allow the model to handle losses, zero earnings and sign changes.

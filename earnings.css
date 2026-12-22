@@ -38,3 +38,7 @@ article { overflow-wrap:anywhere }
   article { break-inside:avoid }
   body { print-color-adjust:exact }
 }
+#logTable input { min-width:120px }
+#logMessage,#logTable { margin-top:16px; color:var(--teal); overflow-wrap:anywhere }
+#tracker .fields label { min-width:0 }
+#tracker { scroll-margin-top:10px }

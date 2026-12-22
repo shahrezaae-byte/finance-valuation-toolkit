@@ -20,7 +20,7 @@ const target = {ebitda:'Target EBITDA',netIncome:'Target net income',evPick:'EV/
 const common = {revenue:'Starting revenue',...adjustments};
 const drivers = {...operating,...rates};
 const example = {
-  active:'Base', measure:'perShare',
+  active:'Base', measure:'perShare', research:Research.defaults,
   meta:{name:'Example Industries',units:'USD millions',period:'Illustrative LTM',notes:'Fictional teaching example'},
   common:{revenue:1000,cash:100,investments:0,debt:300,preferred:0,minority:0,leases:0,claims:0,shares:100},
   cases:cases.map((name,i) => ({
@@ -46,6 +46,7 @@ function matches(value, schema) {
     Object.keys(schema).every(k => Object.hasOwn(value,k) && matches(value[k],schema[k]));
 }
 function valid(data) {
+  if (data && typeof data==='object' && !Object.hasOwn(data,'research')) data.research=Filings.blankResearch(Research.defaults);
   return matches(data,example) && data.cases.length === 3 && cases.includes(data.active) && ['perShare','ev'].includes(data.measure) &&
     [data.target.evPick,data.target.pePick].every(k=>Object.hasOwn(methods,k));
 }
@@ -101,6 +102,7 @@ function fields(id, obj, labels, impact=false) {
 }
 function mount() {
   impacts = [];
+  Desk.mount();
   fields('metadata',state.meta,meta);
   fields('operating',state.common,{revenue:common.revenue},true);
   for (const [k,title] of Object.entries(operating)) field($('operating'),active(),k,title,true);
@@ -133,7 +135,7 @@ $('add').onclick = () => {
 $('measure').onchange = () => { state.measure = $('measure').value; update(); };
 $('manual').onchange = () => { active().manual = $('manual').checked; update(); };
 $('reset').onclick = () => {
-  if (confirm('Replace all cases, peers and balance inputs with the example?')) { restore(structuredClone(example)); save(); }
+  if (confirm('Replace the entire model, including research and transaction inputs, with the example?')) { restore(structuredClone(example)); save(); }
 };
 function attempt(fn) {
   try { return fn(); } catch (e) { return {error:e.message}; }
@@ -242,6 +244,7 @@ function render() {
     $('choices').append(b);
   });
   drawDCF(a,r);
+  Desk.render(a,r,results);
   const effects = impactRows(a,r);
   const peerChecks = peerAnalysis();
   const bs = attempt(()=>F.balance(state.balance));
@@ -280,7 +283,7 @@ function exportReport(results,effects) {
     'h2{margin-top:2em;border-bottom:2px solid #115a52}h2,h3{break-after:avoid}table{border-collapse:collapse;width:100%;font-size:12px;margin:12px 0}'+
     'th,td{padding:6px;text-align:right;border-bottom:1px solid #cdd}th:first-child,td:first-child{text-align:left}th,.pass strong{color:#075949}'+
     '.warn{color:#a44029}.bar{display:grid;grid-template-columns:34px 1fr 100px;align-items:center;gap:10px}.bar i{display:block;height:10px;background:#258274}'+
-    'article,.stats,tr{break-inside:avoid}.stats{display:flex;flex-wrap:wrap;gap:18px}.stats b{display:block;font-size:18px}.focus{outline:2px solid #153}'+
+    'article,.stats,tr{break-inside:avoid}.bar:has(strong){grid-template-columns:150px 1fr 100px}.below i{background:#a15931}.cross i{background:#54768e}.stats{display:flex;flex-wrap:wrap;gap:18px}.stats b{display:block;font-size:18px}.focus{outline:2px solid #153}'+
     'body{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0;padding:0}}</style><body>',
     '<h1>'+esc(data.name)+' · '+selected+' case</h1><p>'+esc(data.period)+' · '+esc(data.units)+'</p><p>'+esc(data.notes)+'</p>',
     snapshot('overview'),'<h2>Scenario comparison</h2>',
@@ -298,10 +301,12 @@ function exportReport(results,effects) {
     table(['Peer','Cap','Debt','Cash','Net claims','EBITDA','Earnings'],state.peers.map(p=>
       [esc(p.name),...['cap','debt','cash','extra','ebitda','earnings'].map(k=>fmt(p[k]))])),
     ...state.peers.map(p=>'<p><b>'+esc(p.name)+'</b> · '+esc(p.why)+'</p>'),
+    Desk.report(),
     '<h2>Standalone balance sheet</h2>',snapshot('totals'),table(['Item','Amount'],Object.entries(balance).map(([k,label])=>[label,fmt(state.balance[k])])),
     '<p>Year-end discounting · Perpetual growth terminal value · Positive EBIT taxed only · No automatic peer exclusions for outliers</p></body></html>'
   ].join('');
   LocalModel.download('valuation-'+selected+'.html','text/html;charset=utf-8',report);
 }
+Desk.init();
 mount();
 save = LocalModel.attach('valuation',()=>state,restore,valid);
