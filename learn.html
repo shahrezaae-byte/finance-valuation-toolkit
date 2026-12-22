@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Learn finance · Finance Valuation Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<header>
+  <nav><a href="index.html">← Finance Valuation Toolkit</a>
+    <div class="tools"><a href="earnings.html">Earnings Insights ↗</a><a href="nvidia.html">NVIDIA case study ↗</a></div>
+  </nav>
+  <div class="mast">
+    <div><small>Learning centre</small><h1>Learn finance</h1></div>
+    <div class="progress"><span id="score"></span><progress id="meter" aria-label="Questions answered correctly"></progress></div>
+  </div>
+  <div class="menu" role="navigation" aria-label="Learning sections">
+    <a href="#history">Financial history</a><a href="#glossary">Glossary</a><a href="#practice">Practice</a>
+  </div>
+</header>
+<main>
+  <noscript>Enable JavaScript to explore the lessons and quizzes.</noscript>
+  <section id="timeline">
+    <aside>
+      <small>Explore the timeline</small>
+      <div id="years"></div>
+      <select id="yearPicker" aria-label="Choose a historical event"></select>
+    </aside>
+    <div id="lesson">
+      <article aria-labelledby="headline">
+        <small id="dateline"></small>
+        <h2 id="headline" tabindex="-1"></h2>
+        <p id="story"></p>
+        <div class="reading"><b>Why it matters</b><p id="takeaway"></p></div>
+        <div id="links" class="tools"></div>
+        <div id="citations"></div>
+      </article>
+      <article class="exercise">
+        <small>Apply the idea &nbsp; / &nbsp; Illustrative exercise</small>
+        <div id="check"></div>
+      </article>
+      <div class="tools move"><a id="previous"></a><a id="next"></a></div>
+    </div>
+  </section>
+  <section id="dictionary" hidden>
+    <div class="filters">
+      <label>Find a financial term<input id="query" type="search" placeholder="Try WACC, P/E or cash flow" maxlength="100"></label>
+      <label>Topic<select id="subject"></select></label>
+      <button id="clear">Clear filters</button>
+    </div>
+    <div class="tools move"><p id="found" role="status"></p><a id="quizLink" href="#practice">Practise this topic →</a></div>
+    <div id="entries"></div>
+  </section>
+  <section id="practiceArea" hidden>
+    <article class="practice">
+      <small>Five questions per round</small>
+      <h2>Test your vocabulary</h2>
+      <p>Choose the term that matches each definition. Each round gives priority to terms you haven’t answered correctly yet.</p>
+      <div class="tools"><label>Topic<select id="quizTopic"></select></label><button class="solid" id="start">Start round</button></div>
+      <div id="round"></div>
+    </article>
+  </section>
+  <footer><span id="storage">Progress saves in this browser when local storage is available.</span>
+    <button id="resetProgress">Reset learning progress</button>
+  </footer>
+</main>
+<script src="lessons.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>

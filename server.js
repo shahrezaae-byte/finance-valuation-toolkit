@@ -7,7 +7,7 @@ const {setTimeout:delay}=require('node:timers/promises');
 const {createInterface}=require('node:readline/promises');
 const assets=new Set(('index.html style.css research.css app.js model.js storage.js analysis.js desk.js filings.js workbook.js '+
   'nvidia.html nvda.js case.js case.css earnings.html earnings-model.js earnings.css earnings.js tracker.js '+
-  'README.md NVIDIA.md EARNINGS.md RESEARCH.md').split(' '));
+  'learn.html learn.css learn.js lessons.js README.md NVIDIA.md EARNINGS.md RESEARCH.md').split(' '));
 const types={html:'text/html',js:'text/javascript',css:'text/css',md:'text/plain'};
 function reader(agent,request=fetch) {
   if (!/^[\x20-\x7e]{5,180}$/.test(agent)||!/[\w.+-]+@[\w.-]+\.[a-z]+/i.test(agent))

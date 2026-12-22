@@ -8,6 +8,7 @@ Extract the ZIP and open `index.html` in a modern browser. Models, simulations, 
 
 | Workspace | What to try |
 | --- | --- |
+| Learn finance | Explore financial history, look up terms and test your knowledge with short quizzes. |
 | Valuation | Build a DCF, calculate WACC, compare peers and reconcile the equity bridge. |
 | Reverse DCF & simulation | Enter a price, solve for implied growth and run 10,000 seeded valuations. Download the underlying draws. |
 | LBO & M&A | Compare sponsor returns, interest and debt paydown. Test whether a purchase increases buyer EPS. |
@@ -21,7 +22,19 @@ Extract the ZIP and open `index.html` in a modern browser. Models, simulations, 
 
 [Model assumptions, limitations and export guide](RESEARCH.md)
 
-### Optional live SEC lookup
+## Learn finance
+
+Choose **Learn finance** from the valuation workspace, Earnings Insights or the NVIDIA case study. You can also open `learn.html` directly after extracting the ZIP.
+
+- **Financial history** covers 12 events from the creation of the Bank of England in 1694 to Silicon Valley Bank in 2023. Each includes a historical account, a source, related terms and a separate illustrative question with an explanation.
+- **Glossary** includes 60 terms across six topics. Search for a term or acronym such as P/E, WACC or IRR. Open a definition to see a worked example, related lessons and a link into the relevant tool.
+- **Practice** offers five-question rounds by topic or across the whole glossary. Results link back to the definitions. The next round prioritizes terms you have yet to answer correctly.
+
+For a short guided exercise, open the **2000** lesson, answer the price question and follow **Reverse DCF** to the calculator. Use the fictional example or a copy of your own model. Entering the calculator leaves existing inputs in place.
+
+Lessons and quizzes work offline. Following an external reading link requires an internet connection. When browser storage is available, the page remembers your last history lesson and which questions you have answered correctly. Resetting progress leaves valuation, NVIDIA and earnings files and drafts untouched.
+
+## Optional live SEC lookup
 
 Install Node.js 18 or later. In the extracted folder run the following command.
 
@@ -88,4 +101,4 @@ The [interactive model](nvidia.html) runs locally. GitHub displays the HTML sour
 
 ## Test
 
-Run `node test.js` with Node.js 18 or later. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour. Research tests cover reverse pricing, simulation reproducibility, transactions, health checks, allocation, earnings surprises, workbook structure and mocked SEC responses. They need no SEC credentials or internet connection.
+Run `node test.js` with Node.js 18 or later. Learning tests check lesson references, glossary search, calculator links and practice questions. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour. Research tests cover reverse pricing, simulation reproducibility, transactions, health checks, allocation, earnings surprises, workbook structure and mocked SEC responses. They need no SEC credentials or internet connection.

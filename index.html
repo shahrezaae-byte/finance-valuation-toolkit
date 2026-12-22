@@ -9,7 +9,7 @@
 </head>
 <body>
 <header>
-  <nav><strong>Finance Valuation Toolkit</strong><div class="tools"><a href="earnings.html">Earnings Insights ↗</a><a href="nvidia.html">NVIDIA case study ↗</a></div></nav>
+  <nav><strong>Finance Valuation Toolkit</strong><div class="tools"><a href="learn.html">Learn finance ↗</a><a href="earnings.html">Earnings Insights ↗</a><a href="nvidia.html">NVIDIA case study ↗</a></div></nav>
   <div class="mast">
     <div><small>Corporate finance &nbsp; / &nbsp; Research</small><h1>Valuation workspace</h1></div>
     <div class="tools">
@@ -33,7 +33,7 @@
   <div id="choices" class="choices"></div>
   <div id="overview" aria-live="polite"></div>
   <div id="valuation" class="workspace">
-  <div class="jump"><a href="#forecast">Forecast</a><a href="#capital">WACC</a><a href="#bridge">Equity bridge</a><a href="#peers">Peer analysis</a><a href="#checks">Checks</a></div>
+  <div class="jump"><a href="#forecast">Forecast</a><a href="#capital">WACC</a><a href="#bridge">Equity bridge</a><a href="#peers">Peer analysis</a><a href="#checks">Checks</a><a href="learn.html#glossary">Financial glossary ↗</a></div>
   <section id="forecast">
     <small>01 &nbsp; / &nbsp; Discounted cash flow</small>
     <h2>Five-year forecast</h2>
@@ -46,7 +46,7 @@
   <section id="capital">
     <small>02 &nbsp; / &nbsp; Discount rate</small>
     <h2>Cost of capital</h2>
-    <p>Estimated cost of equity uses the risk-free rate plus beta times the equity risk premium. Use market-value weights. The forecast tax rate also determines the interest tax shield. A manual rate overrides the calculated WACC.</p>
+    <p>Estimated cost of equity uses the risk-free rate plus beta times the equity risk premium. Use market-value weights. The forecast tax rate also determines the interest tax shield. A manual rate overrides the calculated WACC. <a href="learn.html#term-wacc">See a worked WACC example</a>.</p>
     <label class="toggle"><input type="checkbox" id="manual"> Use a manual WACC for this case</label>
     <div class="fields" id="rates"></div>
     <div id="cost"></div>
@@ -91,7 +91,7 @@
     <div class="jump"><a href="#reverse">Implied growth</a><a href="#simulation">Simulation</a><a href="#forecast">Forecast inputs</a><a href="#capital">WACC</a></div>
     <section id="reverse">
       <small>01 &nbsp; / &nbsp; Price expectations</small><h2>Reverse DCF</h2>
-      <p>What constant annual revenue growth would justify the entered share price? Only five-year growth changes. The selected case supplies margins, WACC, perpetual growth and the equity bridge.</p>
+      <p>What constant annual revenue growth would justify the entered share price? Only five-year growth changes. The selected case supplies margins, WACC, perpetual growth and the equity bridge. <a href="learn.html#year-2000">Explore the dot-com bust</a>.</p>
       <div id="reverseResult"></div>
     </section>
     <section id="simulation">
@@ -107,7 +107,7 @@
     <p id="dealContext"></p>
     <section id="lbo">
       <small>01 &nbsp; / &nbsp; Sponsor returns</small><h2>Leveraged buyout</h2>
-      <p>Buy the operations cash-free and debt-free at a multiple of target EBITDA. A single loan funds part of the price. Project five years using the selected operating case, pay interest on opening debt and sweep a share of positive cash flow into repayment.</p>
+      <p>Buy the operations cash-free and debt-free at a multiple of target EBITDA. A single loan funds part of the price. Project five years using the selected operating case, pay interest on opening debt and sweep a share of positive cash flow into repayment. <a href="learn.html#term-irr">How does IRR work?</a></p>
       <div id="buyout" class="fields"></div><div id="lboResult"></div>
     </section>
     <section id="merger">
