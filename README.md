@@ -8,6 +8,7 @@ Extract the ZIP and open `index.html` in a modern browser. Models, simulations, 
 
 | Workspace | What to try |
 | --- | --- |
+| AI trade monitor | Track 12 AI-linked stocks against SPY, replay stress flags, investigate outliers and check capital spending. |
 | Learn finance | Explore financial history, look up terms and test your knowledge with short quizzes. |
 | Valuation | Build a DCF, calculate WACC, compare peers and reconcile the equity bridge. |
 | Reverse DCF & simulation | Enter a price, solve for implied growth and run 10,000 seeded valuations. Download the underlying draws. |
@@ -21,6 +22,16 @@ Extract the ZIP and open `index.html` in a modern browser. Models, simulations, 
 **Try the example.** Keep the fictional market price of 18.00 and the Base case. The DCF produces 16.46 per share at 5% annual growth. Open **Reverse DCF & simulation** to see the 6.91% growth implied by the price. Run the simulation, then open **Investment thesis** to see the range incorporated into the draft.
 
 [Model assumptions, limitations and export guide](RESEARCH.md)
+
+## AI trade monitor
+
+Open **AI trade monitor** or `ai.html`. On first open this page requests end-of-day data for a preset list of US-listed stocks and SPY from Market History. Automatic refresh runs when the page opens after six hours. Turn it off for offline use. No API key is required for the preset daily preview.
+
+- Compare semiconductor, platform and infrastructure stocks. Select a past session to inspect that day’s flags and unusual price or volume moves.
+- Import a CSV for a different basket, or choose **Load fictional sell-off** to test the signals offline. Use **Export signals** to keep the selected session’s calculations.
+- Check annual capital spending against revenue and operating cash flow with saved SEC Company Facts files or the optional local server.
+
+The indicators describe market stress. They do not predict a crash or recommend a trade. [Read the formulas, data requirements and limitations](AI.md).
 
 ## Learn finance
 
@@ -101,4 +112,4 @@ The [interactive model](nvidia.html) runs locally. GitHub displays the HTML sour
 
 ## Test
 
-Run `node test.js` with Node.js 18 or later. Learning tests check lesson references, glossary search, calculator links and practice questions. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour. Research tests cover reverse pricing, simulation reproducibility, transactions, health checks, allocation, earnings surprises, workbook structure and mocked SEC responses. They need no SEC credentials or internet connection.
+Run `node test.js` with Node.js 18 or later. AI tests cover equal weighting, daily data, anomalies, replay and spending. Learning tests check lesson references, glossary search, calculator links and practice questions. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour. Research tests cover reverse pricing, simulation reproducibility, transactions, health checks, allocation, earnings surprises, workbook structure and mocked SEC responses. They need no SEC credentials or internet connection.

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI trade monitor · Finance Valuation Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<header>
+  <nav><a href="index.html">← Finance Valuation Toolkit</a><div class="tools">
+    <a href="learn.html#term-drawdown">Learn finance ↗</a><a href="earnings.html">Earnings Insights ↗</a>
+    <a href="nvidia.html">NVIDIA case study ↗</a>
+  </div></nav>
+  <div class="mast">
+    <div><small>Sector research &nbsp; / &nbsp; Daily closes</small><h1>AI trade monitor</h1></div>
+    <div class="tools"><button id="refresh">Refresh daily data</button><button id="csvButton">Import CSV</button>
+      <input hidden type="file" accept=".csv,text/csv" id="csvFile"><button id="export" disabled>Export signals ↓</button></div>
+  </div>
+  <div class="mast sub">
+    <span>Chips, large platforms and data-centre infrastructure compared with SPY</span>
+    <label class="toggle"><input type="checkbox" id="automatic" checked> Refresh on open after 6 hours</label>
+  </div>
+</header>
+<main>
+  <div id="status" role="status"></div>
+  <div id="source"></div>
+  <div class="tools shortcut"><a href="#signals">Stress indicators</a><a href="#names">Stocks</a><a href="#log">Anomaly history</a><a href="#investment">Capital spending</a><a href="#method">Data &amp; methods</a></div>
+  <div id="empty">
+    <h2>Compare the AI trade with the broader market</h2>
+    <p>Refresh retrieves recent end-of-day prices and trading volume for 12 stocks and SPY from Market History. Use a local CSV to follow a different group or explore the fictional sell-off below.</p>
+    <progress id="loading" value="0" max="13" aria-label="Price histories loaded"></progress>
+  </div>
+  <div id="controls" hidden>
+    <div class="tools selections">
+      <label>Watchlist<select id="group" aria-label="Watchlist"></select></label>
+      <label>Review session<select id="asOf" aria-label="Review session"></select></label>
+      <button id="latest">Latest session</button>
+      <span id="count"></span>
+    </div>
+    <div id="dataIssues" role="status"></div>
+    <label id="confirmJump" class="toggle" hidden><input id="allow" type="checkbox"> I verified these price moves and want to include them.</label>
+  </div>
+  <div id="dashboard" hidden>
+    <div id="summary" class="stats" aria-live="polite"></div>
+    <div class="panel">
+      <article>
+        <div class="tools lineTitle"><h3>Relative performance</h3><small>63 closes · Start = 100</small></div>
+        <div id="legend"></div><div id="chart"></div>
+      </article>
+      <article>
+        <small>Inside the AI trade</small><h3>Where is the move?</h3>
+        <p>20-session price returns by business group</p><div id="segments"></div><div id="context"></div>
+      </article>
+    </div>
+    <section id="signals">
+      <small>01 &nbsp; / &nbsp; Market stress</small><h2>Warning signs</h2>
+      <p>Each flag describes what has already happened. Several can reflect the same shock. The count has no calibrated relationship to the probability of a crash, and quiet readings can precede a loss.</p>
+      <div id="flags"></div>
+      <details>
+        <summary>Adjust warning and anomaly thresholds</summary>
+        <p>Illustrative defaults. Changes apply across the selected history. The stock volume alert is independent of the fixed 1.5× volume test used for heavy selling.</p>
+        <form id="ruleForm">
+          <div id="limits" class="fields"></div>
+          <div class="tools"><button class="primary">Apply thresholds</button><button type="button" id="restoreRules">Restore defaults</button></div>
+          <p id="ruleStatus" role="status"></p>
+        </form>
+      </details>
+    </section>
+    <section id="names">
+      <small>02 &nbsp; / &nbsp; Cross-section</small><h2>Stocks and anomalies</h2>
+      <p>A return shock measures the distance from a stock’s own average daily change. Relative volume compares trading activity with its usual level. Both use the preceding 20 sessions, excluding the selected day. A dash means the baseline has no measurable variation. The return z-score is measured in standard deviations.</p>
+      <div class="tools"><label>Sort by<select id="order">
+        <option value="unusual">Anomalies first</option><option value="move">Worst session</option>
+        <option value="month">Best 20 sessions</option><option value="volume">Highest volume multiple</option>
+      </select></label><label class="toggle"><input type="checkbox" id="only"> Only return or volume anomalies</label></div>
+      <div id="stocks"></div>
+    </section>
+    <section id="log">
+      <small>03 &nbsp; / &nbsp; Replay</small><h2>Recent anomaly history</h2>
+      <p>Up to 15 eligible sessions through the selected date. Review a session to see the signals and stock moves that were visible then.</p>
+      <div id="historyRows"></div>
+    </section>
+  </div>
+  <section id="investment">
+    <small>04 &nbsp; / &nbsp; Spending and cash flow</small><h2>Can cash generation keep up?</h2>
+    <p>Check annual capital spending at Microsoft, Amazon, Alphabet and Meta against sales growth and operating cash flow. These company-wide figures include spending outside AI. This panel always uses the latest annual reports supplied, independent of the price replay date. Fiscal years may end in different months.</p>
+    <div class="tools"><button id="fundFetch" class="primary">Retrieve four SEC histories</button>
+      <button id="fundFiles">Open Company Facts JSON</button><input type="file" multiple id="facts" hidden accept=".json,application/json"></div>
+    <p id="secHelp">For direct lookup, start <code>node server.js</code> in the toolkit folder and open <a href="http://127.0.0.1:8765/ai.html#investment">the local monitor</a>. Saved SEC files also work offline.</p>
+    <div id="fundStatus" role="status"></div><div id="fundResults"></div>
+  </section>
+  <section id="method">
+    <small>Data &amp; methods</small><h2>Build your watchlist</h2>
+    <div class="tools"><button id="demo">Load fictional sell-off</button><button id="template">Example CSV ↓</button><button id="forget">Forget saved prices</button></div>
+    <p>CSV columns must be <code>date,symbol,close,volume</code>. Include SPY and 3–30 stocks with the same 63–500 trading dates. Use YYYY-MM-DD and plain numbers. Supply split-adjusted prices and consistent volume units. Uploaded files stay on your device.</p>
+    <details>
+      <summary>Coverage, limitations and sources</summary>
+      <p>The preset uses 12 US-listed securities as a proxy for parts of the AI supply chain. Each has businesses beyond AI. Each constituent receives the same weight at the start of each session. The SPY benchmark includes several of the same stocks. Past membership is held constant.</p>
+      <p><a href="https://getmarkethistory.com/docs/quickstart" rel="noreferrer" target="_blank">Market History</a> provides up to 100 regular-session daily bars per symbol. The preset uses raw closing prices and volume. Dividends, splits and other corporate actions can distort returns. Large price changes can require manual review. Check issuer announcements before drawing conclusions.</p>
+      <p>Refresh sends only preset ticker requests to Market History. A refresh replaces the price window after all histories pass validation. Importing CSV or using the fictional example turns off automatic refresh. A local copy is saved when possible. There is no continuous feed or background notification service.</p>
+      <p><a href="AI.md">Read the calculation guide</a> · <a href="learn.html#term-volatility">Volatility</a> · <a href="learn.html#term-drawdown">Drawdown</a> · <a href="index.html#expectations">Test valuation assumptions ↗</a></p>
+    </details>
+  </section>
+</main>
+<script src="storage.js"></script>
+<script src="filings.js"></script>
+<script src="ai-model.js"></script>
+<script src="ai-feed.js"></script>
+<script src="ai.js"></script>
+</body></html>

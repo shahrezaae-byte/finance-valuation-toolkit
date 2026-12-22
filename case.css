@@ -69,3 +69,5 @@ thead th,thead th:first-child { background:var(--ink); color:white }
   th,td { padding:8px }
   th:first-child { max-width:122px; min-width:105px }
 }
+
+nav { flex-wrap:wrap }
