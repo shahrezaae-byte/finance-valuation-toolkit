@@ -186,9 +186,15 @@ const Desk=(()=>{
       [title,...lines.map(x=>x.join('\n'))].join('\n\n'));
   }
   function setupFilings() {
-    const live=location.protocol==='http:' && location.hostname==='127.0.0.1';
-    $('serverGuide').hidden=live;
+    let live=false;
+    if(location.protocol.startsWith('http')) fetch('/api/status').then(r=>r.json()).then(data=>{
+      live=!!data.sec;
+      $('serverGuide').hidden=live;
+      $('retrieve').disabled=!live;
+    }).catch(()=>{});
     $('retrieve').disabled=!live;
+    const issuer=new URL(location.href).searchParams.get('issuer');
+    if(issuer&&/^[A-Z0-9.-]{1,12}$/.test(issuer))$('issuer').value=issuer;
     const code=()=>$('issuer').value.trim().toUpperCase();
     function link() {
       const cik=code()==='NVDA'?'1045810':code();

@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Learn finance · Finance Valuation Toolkit</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="learn.css">
+  <title>Learn finance · Meridian</title>
+  <link rel="icon" href="assets/meridian.svg" type="image/svg+xml">
+  <style>
+    @import url("style.css") layer(original);
+    @import url("learn.css") layer(original);
+  </style>
+  <link rel="stylesheet" href="legacy.css">
+  <link rel="stylesheet" href="terminal.css">
 </head>
-<body>
+<body data-page="Research">
+<div class="toolkit toolkit-learn">
 <header>
-  <nav><a href="index.html">← Finance Valuation Toolkit</a>
-    <div class="tools"><a href="ai.html">AI trade monitor ↗</a><a href="earnings.html">Earnings Insights ↗</a><a href="nvidia.html">NVIDIA case study ↗</a></div>
-  </nav>
   <div class="mast">
     <div><small>Learning centre</small><h1>Learn finance</h1></div>
     <div class="progress"><span id="score"></span><progress id="meter" aria-label="Questions answered correctly"></progress></div>
@@ -66,7 +69,10 @@
     <button id="resetProgress">Reset learning progress</button>
   </footer>
 </main>
+</div>
 <script src="lessons.js"></script>
 <script src="learn.js"></script>
+<script src="assets/interface.js"></script>
+<script src="terminal.js"></script>
 </body>
 </html>

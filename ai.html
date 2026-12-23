@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI trade monitor · Finance Valuation Toolkit</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ai.css">
+  <title>AI trade monitor · Meridian</title>
+  <link rel="icon" href="assets/meridian.svg" type="image/svg+xml">
+  <style>
+    @import url("style.css") layer(original);
+    @import url("ai.css") layer(original);
+  </style>
+  <link rel="stylesheet" href="legacy.css">
+  <link rel="stylesheet" href="terminal.css">
 </head>
-<body>
+<body data-page="Research">
+<div class="toolkit toolkit-ai">
 <header>
-  <nav><a href="index.html">← Finance Valuation Toolkit</a><div class="tools">
-    <a href="learn.html#term-drawdown">Learn finance ↗</a><a href="earnings.html">Earnings Insights ↗</a>
-    <a href="nvidia.html">NVIDIA case study ↗</a>
-  </div></nav>
   <div class="mast">
     <div><small>Sector research &nbsp; / &nbsp; Daily closes</small><h1>AI trade monitor</h1></div>
-    <div class="tools"><button id="refresh">Refresh daily data</button><button id="csvButton">Import CSV</button>
-      <input hidden type="file" accept=".csv,text/csv" id="csvFile"><button id="export" disabled>Export signals ↓</button></div>
+    <div class="tools"><button id="refresh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Refresh daily data</button><button id="csvButton"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Import CSV</button>
+      <input hidden type="file" accept=".csv,text/csv" id="csvFile"><button id="export" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Export signals</button></div>
   </div>
   <div class="mast sub">
     <span>Chips, large platforms and data-centre infrastructure compared with SPY</span>
@@ -29,7 +31,7 @@
   <div class="tools shortcut"><a href="#signals">Stress indicators</a><a href="#names">Stocks</a><a href="#log">Anomaly history</a><a href="#investment">Capital spending</a><a href="#method">Data &amp; methods</a></div>
   <div id="empty">
     <h2>Compare the AI trade with the broader market</h2>
-    <p>Refresh retrieves recent end-of-day prices and trading volume for 12 stocks and SPY from Market History. Use a local CSV to follow a different group or explore the fictional sell-off below.</p>
+    <p>Refresh retrieves recent end-of-day prices and trading volume for 12 stocks and SPY from Market History. Use a local CSV to follow a different group or <a href="#method">load the fictional sell-off</a> to test the indicators.</p>
     <progress id="loading" value="0" max="13" aria-label="Price histories loaded"></progress>
   </div>
   <div id="controls" hidden>
@@ -88,7 +90,7 @@
     <p>Check annual capital spending at Microsoft, Amazon, Alphabet and Meta against sales growth and operating cash flow. These company-wide figures include spending outside AI. This panel always uses the latest annual reports supplied, independent of the price replay date. Fiscal years may end in different months.</p>
     <div class="tools"><button id="fundFetch" class="primary">Retrieve four SEC histories</button>
       <button id="fundFiles">Open Company Facts JSON</button><input type="file" multiple id="facts" hidden accept=".json,application/json"></div>
-    <p id="secHelp">For direct lookup, start <code>node server.js</code> in the toolkit folder and open <a href="http://127.0.0.1:8765/ai.html#investment">the local monitor</a>. Saved SEC files also work offline.</p>
+    <p id="secHelp">For direct lookup, set <code>SEC_USER_AGENT</code> to a name and contact email before starting the Node server with <code>node server.js</code>. The default port is 3000. Saved SEC Company Facts files work without setup.</p>
     <div id="fundStatus" role="status"></div><div id="fundResults"></div>
   </section>
   <section id="method">
@@ -100,13 +102,17 @@
       <p>The preset uses 12 US-listed securities as a proxy for parts of the AI supply chain. Each has businesses beyond AI. Each constituent receives the same weight at the start of each session. The SPY benchmark includes several of the same stocks. Past membership is held constant.</p>
       <p><a href="https://getmarkethistory.com/docs/quickstart" rel="noreferrer" target="_blank">Market History</a> provides up to 100 regular-session daily bars per symbol. The preset uses raw closing prices and volume. Dividends, splits and other corporate actions can distort returns. Large price changes can require manual review. Check issuer announcements before drawing conclusions.</p>
       <p>Refresh sends only preset ticker requests to Market History. A refresh replaces the price window after all histories pass validation. Importing CSV or using the fictional example turns off automatic refresh. A local copy is saved when possible. There is no continuous feed or background notification service.</p>
-      <p><a href="AI.md">Read the calculation guide</a> · <a href="learn.html#term-volatility">Volatility</a> · <a href="learn.html#term-drawdown">Drawdown</a> · <a href="index.html#expectations">Test valuation assumptions ↗</a></p>
+      <p><a href="AI.md">Read the calculation guide</a> · <a href="learn.html#term-volatility">Volatility</a> · <a href="learn.html#term-drawdown">Drawdown</a> · <a href="valuation.html#expectations">Test valuation assumptions <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p>
     </details>
   </section>
+  <footer><a href="learn.html">Learn finance</a> · <a href="AI.md">Calculation guide</a> · <a href="nvidia.html">NVIDIA case study</a></footer>
 </main>
+</div>
 <script src="storage.js"></script>
 <script src="filings.js"></script>
 <script src="ai-model.js"></script>
 <script src="ai-feed.js"></script>
 <script src="ai.js"></script>
+<script src="assets/interface.js"></script>
+<script src="terminal.js"></script>
 </body></html>

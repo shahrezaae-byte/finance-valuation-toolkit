@@ -23,7 +23,7 @@ for (const t of terms) {
   const html=file(page);
   if (anchor) assert.ok(html.includes('id="'+anchor+'"'),t.tool);
 }
-for (const page of ['index.html','earnings.html','nvidia.html']) {
+for (const page of ['index.html','valuation.html','earnings.html','nvidia.html']) {
   const html=file(page);
   assert.ok(html.includes('href="learn.html"'));
   for (const [,type,k] of html.matchAll(/learn\.html#(term|year)-([\w-]+)/g))

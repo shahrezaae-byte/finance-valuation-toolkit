@@ -1,8 +1,45 @@
-# Finance Valuation Toolkit
+# Meridian
 
-[Download the toolkit](https://github.com/shahrezaae-byte/finance-valuation-toolkit/archive/refs/heads/main.zip) · [Read the NVIDIA case study](NVIDIA.md)
+Meridian combines the Finance Valuation Toolkit with a market dashboard and a global macro news map. The original DCF, earnings, simulation, workbook and research tools share the same navigation and retain the version 1 model format.
 
-Extract the ZIP and open `index.html` in a modern browser. Models, simulations, reports and Excel exports run locally with no installation. Live SEC retrieval uses an optional Node.js helper. The main workspace starts with fictional companies. The separate NVIDIA model uses reported data and illustrative projections.
+## Start here
+
+Extract the ZIP. For automatic market and news updates, start Node.js 18 or newer from the extracted folder. A current Node.js LTS release is recommended. No package installation is required.
+
+```sh
+npm start
+```
+
+Open [Markets](http://127.0.0.1:3000/) or [Global macro](http://127.0.0.1:3000/macro.html). Stop the server with Ctrl+C. If the port is busy, set the PORT environment variable. The server binds to the loopback address by default. Keep it private. There are no application user accounts or access roles.
+
+For offline work, open `index.html` directly in a browser that supports local files. Quotes and news use the included dated snapshots. Company models, simulations and exports run in the browser. The separate AI trade monitor can request its own daily feed when opened.
+
+## Markets
+
+* Select a benchmark, a watchlist row or a sector tile to change the instrument. Press **Ctrl+K**, **⌘K** or **/** to search the 40 instruments and analysis tools. Use the arrow keys and Enter to select a result.
+* Choose a date range and a candlestick, line or area chart. Select **Indicators** for 20, 50 or 200-session simple moving averages and volume. Averages use preceding sessions outside the displayed window when available.
+* Hover or tap for a daily bar. Click the chart and scroll to zoom. Drag to pan. Arrow keys inspect bars, **+** and **−** zoom, and **Home** resets the range. The chart menu exports visible daily candles to CSV.
+* **Compare** rebases both prices to the first common close within the visible range. When the comparison instrument has no bar on a later primary date, the chart carries its last available close. Returns exclude reinvested distributions.
+* **Risk** (in chart options on smaller screens) shows period price return, annualized volatility, maximum drawdown and beta against the S&P 500. See [Market data and calculations](MARKETS.md).
+* Use **+** on the watchlist to add instruments, the list name to switch lists and the options menu to reorder, remove, rename or export. The bell creates local, one-time price alerts against the latest available provider price. Open Markets to check them. These checks can miss levels reached between refreshes.
+* From an equity chart, choose **Use price in valuation** in the chart menu. Alternatively select **Import market price** in Valuation. Review issuer, currency, date, unit scale and current model before applying the price. Applying also appends a source note. No figures follow the feed automatically, and no other financial assumptions are imported.
+* The initial model is a fictional example. Enter or import financials for your target before relying on a valuation. The separate NVIDIA case uses figures in the supplied case study and illustrative projections.
+
+## Global macro
+
+Open **Macro**. Select a region or colored topic, a financial center on the map, or a publisher in **Sources**. Use the map controls to zoom, drag to pan, and select a city from the menu where pins overlap. Search by headline, country or city. Select a story for its timestamp and publisher link, or bookmark it for later. Saved stories keep the original headline, short excerpt if available and source URL in your browser. Some publisher links require a subscription.
+
+The Node server checks a fixed list of 11 RSS sources. It filters up to 28 days of economic news by headline keywords, assigns an approximate financial or policy center, removes duplicates and retains up to seven stories per source. Official central bank feeds use the issuer's location. Pins use the topic of the newest story at a hub. Each region's share counts the matching stories in this feed. Coverage is selective and automated location and topic assignments can be wrong.
+
+The Markets and Macro pages check for news every ten minutes while visible. Feed status and retrieval time are available on the Macro page. If a publisher is unavailable, its prior headlines can remain. Run `node news-feed.js` followed by `npm run snapshot` to rebuild the included news snapshot. Regenerating price history is covered in [MARKETS.md](MARKETS.md).
+
+## Handling data
+
+Daily market updates can be delayed, incomplete or unavailable. Prices come from the public Yahoo Finance chart endpoint. Verify quotes, filings and headlines at source. This research tool has no market-data service guarantee. Commercial or team deployment calls for licensed market and news rights, authentication, secure persistence and validation against the organization's controls.
+
+Watchlists, preferences, alerts, bookmarks and model drafts are local to the browser and origin. Export important models before switching devices, addresses or browsers. The fixed market and news feeds do not receive model inputs. An optional SEC lookup sends the requested identifier to the server. The optional AI trade monitor contacts Market History with its preset list.
+
+Map outlines use [Natural Earth](https://www.naturalearthdata.com/), public domain, via world-atlas. Local assets include [Inter](assets/inter-license.txt), [Lucide](assets/lucide-license.txt) and [instrument marks](icons/CREDITS.md).
 
 ## Explore the toolkit
 
@@ -25,7 +62,7 @@ Extract the ZIP and open `index.html` in a modern browser. Models, simulations, 
 
 ## AI trade monitor
 
-Open **AI trade monitor** or `ai.html`. On first open this page requests end-of-day data for a preset list of US-listed stocks and SPY from Market History. Automatic refresh runs when the page opens after six hours. Turn it off for offline use. No API key is required for the preset daily preview.
+Choose **Research → AI trade monitor** or `ai.html`. On first open this page requests end-of-day data for a preset list of US-listed stocks and SPY from Market History. Automatic refresh runs when the page opens after six hours. Turn it off for offline use. No API key is required for the preset daily preview.
 
 - Compare semiconductor, platform and infrastructure stocks. Select a past session to inspect that day’s flags and unusual price or volume moves.
 - Import a CSV for a different basket, or choose **Load fictional sell-off** to test the signals offline. Use **Export signals** to keep the selected session’s calculations.
@@ -35,7 +72,7 @@ The indicators describe market stress. They do not predict a crash or recommend 
 
 ## Learn finance
 
-Choose **Learn finance** from the valuation workspace, Earnings Insights or the NVIDIA case study. You can also open `learn.html` directly after extracting the ZIP.
+Choose **Research → Learn finance**. You can also open `learn.html` directly after extracting the ZIP.
 
 - **Financial history** covers 12 events from the creation of the Bank of England in 1694 to Silicon Valley Bank in 2023. Each includes a historical account, a source, related terms and a separate illustrative question with an explanation.
 - **Glossary** includes 60 terms across six topics. Search for a term or acronym such as P/E, WACC or IRR. Open a definition to see a worked example, related lessons and a link into the relevant tool.
@@ -47,19 +84,19 @@ Lessons and quizzes work offline. Following an external reading link requires an
 
 ## Optional live SEC lookup
 
-Install Node.js 18 or later. In the extracted folder run the following command.
+Set `SEC_USER_AGENT` to your name and real contact email before starting Node. Replace the example below in a POSIX shell.
 
 ```sh
-node server.js
+SEC_USER_AGENT='Your Name analyst@example.com' npm start
 ```
 
-Enter a name and contact email when prompted for the SEC request header. Open [the local SEC workspace](http://127.0.0.1:8765/#filings), enter a ticker such as NVDA or a numeric CIK, and choose **Retrieve statements**. Stop the helper with Ctrl+C. The local server and the file you opened directly have separate browser storage. Use **Save model** to move between them.
+The server sends this header only to the SEC. Open [the local SEC workspace](http://127.0.0.1:3000/valuation.html#filings), enter a ticker such as NVDA or a numeric CIK, and choose **Retrieve statements**. Stop the helper with Ctrl+C. The local server and the file you opened directly have separate browser storage. Use **Save model** to move between them.
 
 For offline use, open **SEC filings** in the extracted toolkit and choose a saved [SEC Company Facts JSON file](https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json). The importer supports selected annual US GAAP facts in USD. Review the mapping and all forward assumptions before drawing conclusions.
 
 ## Estimate next-quarter earnings
 
-Choose **Earnings Insights** from the home page or open `earnings.html`. Select **Try NVIDIA** for a worked example, or upload CSV/TSV results for one company. Paste spreadsheet cells or use the PDF viewer to transcribe figures. Include Quarter and EPS or Net Income. Revenue is optional. Four consecutive quarters are required and eight unlock a historical error range.
+Choose **Earnings** in the navigation bar or open `earnings.html`. Select **Try NVIDIA** for a worked example, or upload CSV/TSV results for one company. Paste spreadsheet cells or use the PDF viewer to transcribe figures. Include Quarter and EPS or Net Income. Revenue is optional. Four consecutive quarters are required and eight unlock a historical error range.
 
 Explore each measure, compare historical forecast errors with repeating the previous quarter, and download the results as CSV. [Read the import guide, formulas and NVIDIA data sources](EARNINGS.md).
 
@@ -112,4 +149,4 @@ The [interactive model](nvidia.html) runs locally. GitHub displays the HTML sour
 
 ## Test
 
-Run `node test.js` with Node.js 18 or later. AI tests cover equal weighting, daily data, anomalies, replay and spending. Learning tests check lesson references, glossary search, calculator links and practice questions. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour. Research tests cover reverse pricing, simulation reproducibility, transactions, health checks, allocation, earnings surprises, workbook structure and mocked SEC responses. They need no SEC credentials or internet connection.
+Run `npm test` with Node.js 18 or later. The market and news tests cover quote validation, provider fallback, caching, feed parsing, geographic matching, drawdown, volatility and beta. AI tests cover equal weighting, daily data, anomalies, replay and spending. Learning tests check lesson references, glossary search, calculator links and practice questions. Tests cover DCF benchmarks, capital weights, financing and equity adjustments, peer statistics, file compatibility, quarterly imports, rolling forecasts, NVIDIA statement reconciliation and scenario behaviour. Research tests cover reverse pricing, simulation reproducibility, transactions, health checks, allocation, earnings surprises, workbook structure and mocked SEC responses. They need no SEC credentials or internet connection.

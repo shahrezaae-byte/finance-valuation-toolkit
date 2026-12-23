@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Global macro · Meridian</title>
+  <link rel="icon" href="assets/meridian.svg">
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-page="Macro">
+<main class="dashboard macro">
+  <div class="macro-title">
+    <h1>Global macro</h1>
+    <div class="macro-timing"><button id="newsStatus"></button><button id="refreshNews" class="sub-select" aria-label="Refresh news"></button></div>
+  </div>
+  <div class="macro-layout">
+    <div class="macro-left">
+      <section class="surface atlas">
+        <div class="region-tabs" id="regions" aria-label="Filter by region"></div>
+        <div class="world-view" id="worldView">
+          <div class="world" id="macroMap"></div>
+          <div class="map-zoom" id="mapZoom"></div>
+        </div>
+        <div id="topicKeys" aria-label="Filter by topic"></div>
+      </section>
+      <section class="surface coverage">
+        <div class="panel-heading"><h2>Regional coverage</h2><button id="coverageHelp" aria-label="About geographic coverage" class="icon-button"></button></div>
+        <div id="regionStats"></div>
+      </section>
+    </div>
+    <section class="surface wire-panel">
+      <div class="panel-heading">
+        <h2>News wire <span id="storyCount"></span></h2>
+        <button id="savedOnly" class="sub-select"></button>
+      </div>
+      <div class="query-row">
+        <label id="newsQuery"><span id="glass"></span><input type="search" id="wireSearch" placeholder="Search news" aria-label="Search headlines and countries"></label>
+        <button class="sub-select" id="publisher"></button>
+      </div>
+      <div id="filters"></div>
+      <div id="headlines"></div>
+    </section>
+  </div>
+  <footer class="dashboard-foot"><span>Locations approximate financial and policy centers. Select a pin to filter stories.</span><button id="coverageSources">Sources &amp; methodology</button></footer>
+</main>
+<script src="assets/interface.js"></script>
+<script src="terminal.js"></script>
+<script src="data/news.js"></script>
+<script src="wire.js"></script>
+<script src="macro.js"></script>
+</body>
+</html>

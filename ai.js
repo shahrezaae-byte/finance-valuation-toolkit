@@ -268,7 +268,12 @@
     $('fundFiles').disabled=false;
     $('fundFetch').disabled=!local;
   }
-  const local=location.protocol==='http:'&&location.hostname==='127.0.0.1';
+  let local=false;
+  if(location.protocol.startsWith('http')) fetch('/api/status').then(r=>r.json()).then(data=>{
+    local=!!data.sec;
+    $('secHelp').hidden=local;
+    $('fundFetch').disabled=!local;
+  }).catch(()=>{});
   $('secHelp').hidden=local;
   $('fundFetch').disabled=!local;
   $('fundFetch').onclick=()=>fundamentals(Object.keys(M.groups.Platforms),async symbol=>{

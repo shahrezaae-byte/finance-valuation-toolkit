@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NVIDIA · Earnings and cash flow | Finance Valuation Toolkit</title>
-  <link rel="stylesheet" href="case.css">
+  <title>NVIDIA earnings and cash flow · Meridian</title>
+  <link rel="icon" href="assets/meridian.svg" type="image/svg+xml">
+  <style>
+    @import url("case.css") layer(original);
+  </style>
+  <link rel="stylesheet" href="legacy.css">
+  <link rel="stylesheet" href="terminal.css">
 </head>
-<body>
+<body data-page="Research">
+<div class="toolkit toolkit-nvidia">
 <header>
-  <nav><a href="index.html">← Finance Valuation Toolkit</a><a href="ai.html">AI trade monitor ↗</a><a href="learn.html">Learn finance ↗</a><a href="earnings.html">Earnings Insights ↗</a><a href="#sources">Sources &amp; method ↓</a></nav>
   <div class="intro">
     <div>
-      <p class="tag">NVIDIA &nbsp; / &nbsp; NVDA &nbsp; · &nbsp; Q3 FY2027</p>
-      <h1>How much of NVIDIA’s profit turned into cash?</h1>
+      <p class="tag"><img src="icons/NVDA.svg" alt="" width="28" height="28"> NVIDIA &nbsp; / &nbsp; NVDA &nbsp; · &nbsp; Q3 FY2027</p>
+      <h1>NVIDIA earnings and cash flow</h1>
       <p class="lede">NVIDIA more than doubled quarterly revenue to $115.8B. For every dollar of net income, the business generated 74 cents of operating cash flow.</p>
     </div>
     <div class="bridge">
@@ -22,14 +27,14 @@
       <div>Receivables and inventory <b>−$26.20B</b></div>
       <div>Other operating balances <b>+$6.61B</b></div>
       <div class="sum">Operating cash flow <b>$48.25B</b></div>
-      <small>Figures are rounded. <a href="earnings.html">Earnings Insights ↗</a><a href="#sources">View sources</a></small>
+      <small>Figures are rounded. <a href="earnings.html">Earnings Insights <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="#sources">View sources</a></small>
     </div>
   </div>
 </header>
 <main>
   <div class="controls">
-    <button id="saveModel">Save model</button>
-    <button id="pickModel">Load model</button>
+    <button id="saveModel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>Save model</button>
+    <button id="pickModel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Load model</button>
     <input type="file" accept=".json" id="loadModel" hidden>
     <small id="saveStatus" role="status"></small>
   </div>
@@ -53,7 +58,7 @@
   </section>
   <section id="statements">
     <div class="row"><p class="tag">02 &nbsp; / &nbsp; Three-statement model</p>
-      <button id="export">Download all tables ↓ CSV</button>
+      <button id="export"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Export all tables to CSV</button>
     </div>
     <h2>Follow the cash through the statements</h2>
     <p>USD millions · A = actual, E = estimate. FY27E combines nine reported months and the estimated fourth quarter. Q4 and FY27 close on the same date. Expenses are positive on the income statement. Cash outflows appear in parentheses.</p>
@@ -72,12 +77,16 @@
     <h2>What the forecast assumes</h2>
     <p>NVIDIA guided to $130B of Q4 revenue (±3%), a 71–72% GAAP gross margin and about $11B in operating expenses. The quarter includes an extra week. The model uses the midpoints and applies a 17% tax assumption to positive pretax income. NVIDIA’s 16–18% outlook covers the full year and excludes discrete items.</p>
     <p>The model holds securities and most other balances flat, assumes no further investment gains or acquisitions, and retains surplus cash without interest. This can produce large cash balances. Debt changes represent net financing after refinancing. The model flags funding gaps and does not borrow to fill them.</p>
-    <p><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA earnings release · 17 Nov 2026 ↗</a> &nbsp; <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">SEC Form 10-Q ↗</a> &nbsp; <a href="NVIDIA.md">Case study &amp; formulas ↗</a></p>
+    <p><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA earnings release · 17 Nov 2026 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a> &nbsp; <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">SEC Form 10-Q <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a> &nbsp; <a href="NVIDIA.md">Case study &amp; formulas <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p>
     <small>Educational scenario as of 21 Dec 2026. The editable forecasts are independent estimates. Choose Base case to reset inputs.</small>
   </section>
+  <footer><a href="learn.html">Learn finance</a> · <a href="NVIDIA.md">Case study methodology</a> · <a href="valuation.html">Valuation workspace</a></footer>
 </main>
+</div>
 <script src="nvda.js"></script>
 <script src="storage.js"></script>
 <script src="case.js"></script>
+<script src="assets/interface.js"></script>
+<script src="terminal.js"></script>
 </body>
 </html>

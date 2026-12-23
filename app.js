@@ -310,3 +310,52 @@ function exportReport(results,effects) {
 Desk.init();
 mount();
 save = LocalModel.attach('valuation',()=>state,restore,valid);
+
+// A quote is a user-approved point-in-time input. Model prices never follow the feed automatically.
+addEventListener('DOMContentLoaded',()=>{
+  const {icon,logo,price,modal,dialog,equity,search,longName,toast}=Terminal;
+  const picker=$('pickQuote');
+  picker.innerHTML=icon('chart-candlestick',15)+' Import market price';
+  picker.onclick=()=>search({title:'Import equity price',all:false,filter:equity,action:reviewQuote});
+  const link=new URL(location.href);
+  const symbol=link.searchParams.get('quote');
+  if(equity(symbol)){
+    link.searchParams.delete('quote');
+    try{history.replaceState(null,'',link);}catch{}
+    reviewQuote(symbol);
+  }
+  async function reviewQuote(s){
+    const snapshot=window.marketsSnapshot[s];
+    let quote=snapshot;
+    modal('Import market price','<div class="md-form"><div class="md-note" id="quoteWaiting">Checking '+s+' daily price…</div></div>');
+    const waiting=$('quoteWaiting');
+    if(location.protocol!=='file:'){
+      try{
+        const res=await fetch('/api/market/'+s,{signal:AbortSignal.timeout(8000)});
+        const result=await res.json();
+        if(result.asOf>=snapshot.asOf&&result.bars?.at(-1)?.[4]>0)quote=result;
+      }catch{/* The review dialog identifies any fallback to saved quotes. */}
+    }
+    if(!dialog.open||!waiting.isConnected)return;
+    const last=quote.bars.at(-1)[4];
+    const stamp=new Date(quote.asOf).toUTCString();
+    const note=s+' share price USD '+price(s,last)+' · '+quote.source+' · '+stamp;
+    modal('Review market price',`<form class="md-form" id="confirmQuote">
+      <div class="import-price">${logo(s)} ${s} <b>${price(s,last)} USD</b></div>
+      <div class="md-note">${esc(longName(s))} · ${esc(quote.source)} · ${quote.fallback===false?'Daily quote':'Saved snapshot'}<br>${stamp} · May be delayed or incomplete</div>
+      <div>Current model · ${esc(state.meta.name)}<div class="md-note">${esc(state.meta.units)} · ${esc(state.meta.period)}<br>Existing price per share · ${fmt(state.research.market.price)}</div></div>
+      <div class="md-note">Applying this quote updates the share price and adds a dated source note. Company financials and forecasts stay unchanged.</div>
+      <label class="import-confirm"><input type="checkbox" required>I checked the issuer, currency and per-share units for this model.</label>
+      <button class="md-main" disabled>Apply ${s} price</button></form>`);
+    const form=$('confirmQuote');
+    form.onchange=()=>form.querySelector('button').disabled=!form.querySelector('input').checked;
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const notes=[state.meta.notes,note].filter(Boolean).join(' | ');
+      if(notes.length>4000){dialog.close();toast('Shorten the model’s source notes to include the new price. No changes made.');return;}
+      state.research.market.price=last;state.meta.notes=notes;
+      mount();save('Imported '+s+' at '+price(s,last)+' USD · '+stamp);dialog.close();
+      toast('Price and source note added to this model.');
+    };
+  }
+});

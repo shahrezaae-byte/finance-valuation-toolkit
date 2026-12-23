@@ -3,169 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Finance Valuation Toolkit</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="research.css">
+  <title>Markets · Meridian</title>
+  <link rel="icon" href="assets/meridian.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script>
+    // Preserve deep links from the original toolkit and exported research notes.
+    if (/^#(valuation|forecast|capital|bridge|peers|checks|expectations|reverse|simulation|transactions|lbo|merger|strategy|health|allocation|filings|thesis)$/.test(location.hash))
+      location.replace('valuation.html'+location.hash);
+  </script>
 </head>
-<body>
-<header>
-  <nav><strong>Finance Valuation Toolkit</strong><div class="tools"><a href="ai.html">AI trade monitor ↗</a><a href="learn.html">Learn finance ↗</a><a href="earnings.html">Earnings Insights ↗</a><a href="nvidia.html">NVIDIA case study ↗</a></div></nav>
-  <div class="mast">
-    <div><small>Corporate finance &nbsp; / &nbsp; Research</small><h1>Valuation workspace</h1></div>
-    <div class="tools">
-      <button id="saveModel">Save model</button><button id="pickModel">Load model</button>
-      <input id="loadModel" type="file" accept=".json" hidden>
-      <button id="excel">Excel ↓</button><button id="report">Export summary ↓</button>
-    </div>
-  </div>
-  <div class="mast sub"><span id="saveStatus" role="status"></span><button id="reset">Reset examples</button></div>
-</header>
-<main>
-  <div id="workspaceMenu" aria-label="Analysis tools" role="navigation">
-    <a href="#valuation">Valuation</a><a href="#expectations">Reverse DCF &amp; simulation</a><a href="#transactions">LBO &amp; M&amp;A</a>
-    <a href="#strategy">Health &amp; allocation</a><a href="#filings">SEC filings</a><a href="#thesis">Investment thesis</a>
-  </div>
-  <div id="excelStatus" role="status"></div>
-  <p id="activeName"></p>
-  <div id="metadata" class="fields"></div>
-  <p id="intro">Start with the fictional example or enter a company. Match currency, units, share count scale and reporting periods. Save a JSON copy before moving devices.</p>
-  <div class="marketLine"><div id="market" class="fields"></div><span id="priceNote"></span><a href="earnings.html#tracker">Earnings surprise tracker ↗</a></div>
-  <div id="choices" class="choices"></div>
-  <div id="overview" aria-live="polite"></div>
-  <div id="valuation" class="workspace">
-  <div class="jump"><a href="#forecast">Forecast</a><a href="#capital">WACC</a><a href="#bridge">Equity bridge</a><a href="#peers">Peer analysis</a><a href="#checks">Checks</a><a href="learn.html#glossary">Financial glossary ↗</a></div>
-  <section id="forecast">
-    <small>01 &nbsp; / &nbsp; Discounted cash flow</small>
-    <h2>Five-year forecast</h2>
-    <p>Switch cases to edit assumptions independently. Starting revenue and balance sheet adjustments apply across all cases. Each input shows the change in value per share from a one-unit increase, holding the other inputs fixed. Rates move by one percentage point (pp) and beta moves by 0.1.</p>
-    <div class="fields" id="operating"></div>
-    <div id="charts"></div>
-    <div id="rows"></div>
-    <button id="download">Download forecast CSV ↓</button>
-  </section>
-  <section id="capital">
-    <small>02 &nbsp; / &nbsp; Discount rate</small>
-    <h2>Cost of capital</h2>
-    <p>Estimated cost of equity uses the risk-free rate plus beta times the equity risk premium. Use market-value weights. The forecast tax rate also determines the interest tax shield. A manual rate overrides the calculated WACC. <a href="learn.html#term-wacc">See a worked WACC example</a>.</p>
-    <label class="toggle"><input type="checkbox" id="manual"> Use a manual WACC for this case</label>
-    <div class="fields" id="rates"></div>
-    <div id="cost"></div>
-    <h3>Valuation sensitivity</h3>
-    <p>Select a measure below. The outlined cell uses the selected case. Dashes mark invalid combinations.</p>
-    <label>Heatmap measure
-      <select id="measure"><option value="perShare">Equity value per share</option><option value="ev">Enterprise value</option></select>
-    </label>
-    <div id="sensitivity"></div>
-  </section>
-  <section id="bridge">
-    <small>03 &nbsp; / &nbsp; Ownership</small>
-    <h2>Enterprise to common equity</h2>
-    <p>Enter positive amounts. Include only excess cash and assets outside operating cash flows. Deduct leases only if excluded from debt and treated as financing in the forecast.</p>
-    <div class="split"><div class="fields" id="adjustments"></div><div id="walk"></div></div>
-  </section>
-  <section id="peers">
-    <small>04 &nbsp; / &nbsp; Relative valuation</small>
-    <h2>Comparable companies</h2>
-    <p>Use consistent LTM figures. Other net claims include preferred stock, minority interests and debt-like obligations less non-operating investments. Explain each selection and any exclusions.</p>
-    <div id="peerInputs"></div>
-    <button id="add">+ Add peer</button>
-    <div id="peerTable"></div>
-    <h3>Apply multiples to the target</h3>
-    <p>EV/EBITDA uses the same equity bridge as the DCF. P/E estimates common equity directly. Target earnings are independent of the forecast.</p>
-    <div class="fields" id="target"></div>
-    <div id="relative"></div>
-  </section>
-  <section id="checks">
-    <small>05 &nbsp; / &nbsp; Review</small>
-    <h2>Model checks</h2>
-    <div id="review" role="status"></div>
-    <details>
-      <summary>Standalone balance sheet</summary>
-      <p>This separate check uses book balances. Enter positive asset and liability balances. It does not overwrite the valuation bridge.</p>
-      <div class="fields" id="balance"></div>
-    </details>
-    <div id="totals"></div>
-  </section>
-  </div>
-  <div id="expectations" class="workspace" hidden>
-    <div class="jump"><a href="#reverse">Implied growth</a><a href="#simulation">Simulation</a><a href="#forecast">Forecast inputs</a><a href="#capital">WACC</a></div>
-    <section id="reverse">
-      <small>01 &nbsp; / &nbsp; Price expectations</small><h2>Reverse DCF</h2>
-      <p>What constant annual revenue growth would justify the entered share price? Only five-year growth changes. The selected case supplies margins, WACC, perpetual growth and the equity bridge. <a href="learn.html#year-2000">Explore the dot-com bust</a>.</p>
-      <div id="reverseResult"></div>
-    </section>
-    <section id="simulation">
-      <small>02 &nbsp; / &nbsp; Range of outcomes</small><h2>Monte Carlo simulation</h2>
-      <p>Set the maximum move on either side of each assumption in percentage points. Each of 10,000 paths draws four independent triangular inputs centered on the selected case and holds them constant. Reuse a seed for comparisons.</p>
-      <div id="ranges" class="fields"></div>
-      <div class="tools"><button id="simulate" class="primary">Run 10,000 valuations</button><button id="exportDraws" disabled>Download draws ↓</button></div>
-      <div id="distribution" role="status"></div>
-    </section>
-  </div>
-  <div id="transactions" class="workspace" hidden>
-    <div class="jump"><a href="#lbo">Leveraged buyout</a><a href="#merger">M&amp;A accretion</a><a href="#peers">Target financials</a></div>
-    <p id="dealContext"></p>
-    <section id="lbo">
-      <small>01 &nbsp; / &nbsp; Sponsor returns</small><h2>Leveraged buyout</h2>
-      <p>Buy the operations cash-free and debt-free at a multiple of target EBITDA. A single loan funds part of the price. Project five years using the selected operating case, pay interest on opening debt and sweep a share of positive cash flow into repayment. <a href="learn.html#term-irr">How does IRR work?</a></p>
-      <div id="buyout" class="fields"></div><div id="lboResult"></div>
-    </section>
-    <section id="merger">
-      <small>02 &nbsp; / &nbsp; M&amp;A model</small><h2>EPS accretion and dilution</h2>
-      <p>Acquire all target shares at a premium to the entered market price. The balance after stock and new debt comes from buyer cash. Use comparable full-year net income, a common currency and pre-tax annual synergies and amortization.</p>
-      <div id="acquisition" class="fields"></div><div id="mergerResult"></div>
-    </section>
-  </div>
-  <div id="strategy" class="workspace" hidden>
-    <div class="jump"><a href="#health">Health scanner</a><a href="#allocation">Capital allocation</a><a href="#checks">Book balances</a><a href="#peers">Target financials</a></div>
-    <p id="strategyContext"></p>
-    <section id="health">
-      <small>01 &nbsp; / &nbsp; Diagnostic review</small><h2>Financial health scanner</h2>
-      <p>Uses the standalone balance sheet, starting revenue and target earnings. Adjust the review thresholds to the industry. Compare periods of equal length using the same accounting basis.</p>
-      <div id="thresholds" class="fields"></div><div id="healthResult"></div>
-    </section>
-    <section id="allocation">
-      <small>02 &nbsp; / &nbsp; Use of cash</small><h2>Capital allocation</h2>
-      <p>Split available cash across four uses. The dividend is paid before buybacks. The model assumes full-year effects, immediate investment returns and zero income from spare cash. ROIC is the after-tax return on new investment.</p>
-      <div id="plan" class="fields"></div><div id="planResult"></div>
-    </section>
-  </div>
-  <div id="filings" class="workspace" hidden>
-    <section>
-      <small>EDGAR &nbsp; / &nbsp; Historical financials</small><h2>SEC filing importer</h2>
-      <p>Preview up to three years of selected US GAAP income statement, balance sheet and cash flow items in USD millions. Annual 10-K and 10-K/A filings only. Newer comparative disclosures can revise older amounts.</p>
-      <article>
-        <h3>Look up a US issuer</h3>
-        <p id="serverGuide">For live lookup, run <code>node server.js</code> in the extracted folder, enter a name and email for SEC requests, then open <a href="http://127.0.0.1:8765/#filings">the local workspace</a>. Your browser keeps a separate draft at that address.</p>
-        <form id="lookup" class="tools"><label>Ticker or CIK <input id="issuer" value="NVDA" maxlength="12" required></label><button class="primary" id="retrieve">Retrieve statements</button></form>
-        <h3>Open a saved Company Facts file</h3>
-        <p>Save the JSON from <a id="secLink" target="_blank" rel="noopener noreferrer">NVIDIA on SEC.gov</a> or choose a file you already have. Enter a numeric CIK above to change the link.</p>
-        <input type="file" accept=".json,application/json" id="factsFile" aria-label="Choose SEC Company Facts JSON">
-        <div id="filingStatus" role="status"></div>
-      </article>
-      <div id="statements"></div>
-      <div id="applyBox" hidden>
-        <p>Applying replaces the current model and clears peers. It uses the latest annual figures for starting financials and historical operating ratios. Verify excess cash, debt coverage, weighted shares, missing fields and other bridge items. Growth, WACC, taxes and deal rates start as illustrative assumptions.</p>
-        <button id="applyFacts" class="primary">Start model from latest year</button>
+<body data-page="Markets">
+<main class="dashboard">
+  <h1 class="sr-only">Markets</h1>
+  <div class="ticker-strip" id="tickerStrip" role="region" aria-label="Market overview"></div>
+  <div class="market-grid">
+    <section class="surface chart-panel" id="chartPanel" aria-label="Interactive price chart">
+      <div class="stock-heading">
+        <div id="stockTitle"></div>
+        <div class="chart-actions" id="chartActions"></div>
+      </div>
+      <div id="controlsBar">
+        <div class="ranges" id="periods" aria-label="Time range"></div>
+        <div class="plot-tools" id="plotTools"></div>
+      </div>
+      <div class="plot-area" id="plot" tabindex="0" aria-label="Daily prices. Arrow keys inspect, plus and minus zoom, Home resets.">
+        <svg id="barsChart" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+        <div id="studyLegend"></div>
+        <div id="crosshair" hidden><div id="crossV"></div><div id="crossH"></div><div id="crossDate"></div><div id="crossValue"></div><div id="crossData"></div></div>
       </div>
     </section>
-  </div>
-  <div id="thesis" class="workspace" hidden>
-    <section>
-      <small>Research &nbsp; / &nbsp; Investment thesis</small><h2>Write the investment case</h2>
-      <p>Add your evidence. The draft below updates from your scenarios, market expectations, risk checks and any current simulation. Verify sources and dates before sharing.</p>
-      <div id="memo" class="fields"></div>
-      <article id="thesisDraft"></article>
-      <button class="primary" id="exportThesis">Download thesis ↓</button>
+    <section class="surface watch-panel" aria-label="Watchlist">
+      <div class="panel-heading">
+        <button id="watchChoice" class="panel-name"></button>
+        <div class="panel-tools">
+          <button class="icon-button" id="watchAdd" aria-label="Add symbol" title="Add symbol"></button>
+          <button class="icon-button" id="watchMore" aria-label="Watchlist options" title="Watchlist options"></button>
+        </div>
+      </div>
+      <div id="watchLabels" class="watch-line"></div>
+      <div id="watchRows"></div>
+    </section>
+    <section class="surface radar">
+      <div class="panel-heading">
+        <h2><span data-icon="globe"></span>Global macro</h2>
+        <a href="macro.html" class="more-link">Open macro <span data-icon="arrow-up-right"></span></a>
+      </div>
+      <div class="radar-inner">
+        <div id="miniMap" class="world"></div>
+        <div class="mini-wire" id="miniNews"></div>
+      </div>
+    </section>
+    <section class="surface heat-panel">
+      <div class="panel-heading">
+        <h2><span data-icon="layout-grid"></span>Sector heatmap</h2>
+        <button id="sectorPeriod" class="sub-select"></button>
+      </div>
+      <div id="heatGrid"></div>
     </section>
   </div>
-  <footer>Illustrative inputs · <a href="RESEARCH.md">Research guide</a> · <a href="README.md">Methodology</a></footer>
+  <footer class="dashboard-foot">
+    <div><button id="dataSource"><span data-icon="database"></span><span id="dataStatus">Daily market data</span></button>
+    <button id="refreshQuotes" title="Refresh quotes" aria-label="Refresh quotes"><span data-icon="refresh-cw"></span></button></div>
+    <div><a href="learn.html">Learn finance</a><a href="valuation.html#filings">SEC filings</a><a href="MARKETS.md">Market data guide</a></div>
+  </footer>
+  <noscript>Enable JavaScript for market charts or <a href="valuation.html">open the valuation workspace</a>.</noscript>
 </main>
-<script src="model.js"></script>
-<script src="storage.js"></script>
-<script src="analysis.js"></script>
-<script src="filings.js"></script>
-<script src="workbook.js"></script>
-<script src="desk.js"></script>
-<script src="app.js"></script>
-</body></html>
+<script src="assets/interface.js"></script>
+<script src="terminal.js"></script>
+<script src="data/markets.js"></script>
+<script src="data/news.js"></script>
+<script src="wire.js"></script>
+<script src="chart.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

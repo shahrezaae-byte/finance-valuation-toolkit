@@ -1,0 +1,383 @@
+/* Keep the original layouts and scripts, isolating their global controls from the terminal. */
+@layer original {
+  .md-ui, .md-ui *, .md-ui :is(input, button, select, a), .md-ui button:hover, .md-ui :focus-visible { all:revert-layer }
+}
+body:has(.toolkit) { background:var(--base); margin:0; color:var(--text) }
+.toolkit {
+  --ink:var(--text); --rule:var(--edge); --teal:var(--positive); --mint:var(--blue);
+  --light:var(--edge); --lime:var(--positive); --inner:#0e1219; --control:#303948;
+  --faint:#aab5c6; --active:#152644; --action:#396fed;
+  --space:clamp(14px,1.55vw,26px);
+  width:min(100%,1536px); margin:auto; padding:0 var(--page-pad) 24px;
+  color:var(--text); font:400 14px/1.5 var(--font); font-variant-numeric:tabular-nums;
+}
+.toolkit :is(header,main,.mast,.intro,.menu) { width:100%; margin-inline:auto; background:none; color:inherit }
+.toolkit header { padding:24px 0 18px }
+.toolkit .mast { padding:0; gap:14px }
+.toolkit .sub { margin-top:5px; color:var(--muted); font-size:12.5px; gap:8px 16px }
+.toolkit :is(h1,h2,h3) { color:var(--text); font-weight:620; letter-spacing:-.026em; line-height:1.24 }
+.toolkit h1 { font-size:clamp(23px,2vw,30px); margin:4px 0 0 }
+.toolkit h2 { font-size:clamp(19px,1.52vw,23px); margin:5px 0 10px }
+.toolkit h3 { font-size:16px; margin:22px 0 10px }
+.toolkit article h3 { margin:0 0 14px }
+.toolkit p { color:var(--faint); font-size:13.5px; line-height:1.6; margin:8px 0 16px; max-width:1000px }
+.toolkit p:last-child { margin-bottom:0 }
+.toolkit p :is(b,strong) { color:var(--text); font-weight:560 }
+.toolkit :is(small,.tag,legend) {
+  color:var(--blue); font-size:10.5px; font-weight:630; text-transform:uppercase; letter-spacing:.09em; margin:0;
+}
+.toolkit :is(#saveStatus,.bridge small,#sources small) {
+  color:var(--muted); text-transform:none; letter-spacing:0; font-size:12px; font-weight:440;
+}
+.toolkit a { color:var(--blue); font-weight:520; text-decoration:none; text-underline-offset:3px }
+.toolkit a svg { vertical-align:-2px }
+.toolkit a:hover { color:#a8c6ff; text-decoration:underline }
+.toolkit code { background:#1c2432; padding:1px 4px; border-radius:3px; color:#c2d4ef; overflow-wrap:anywhere }
+.toolkit :is(.tools,.controls) { gap:8px }
+.toolkit .tools a { font-size:13px; margin-right:6px }
+.toolkit :is(.controls,.fields,.jump,.split,#charts,.panel,#cards) { margin-block:16px }
+.toolkit :is(.fields,.split,#charts,.panel,#flags) { gap:14px }
+.toolkit :is(.fields,.split,.panel,.upload,.pdfGrid,.selections) > * { min-width:0 }
+.toolkit :is(.jump,.shortcut) { font-size:13px; gap:8px 24px }
+.toolkit :is(.jump,.shortcut) a { color:#b5c6e0 }
+.toolkit :is(.jump,.shortcut) a:hover { color:var(--blue) }
+.toolkit section, .toolkit article, .toolkit :where(.stats,.facts,.bridge,.scroll,.peer,#empty,details),
+.toolkit-nvidia #overview {
+  background:var(--surface); border:1px solid var(--edge); border-radius:10px; padding:var(--space);
+  scroll-margin-top:16px; min-width:0;
+}
+.toolkit section { margin:0 0 16px }
+.toolkit section :where(.stats,.facts,article,details,.scroll,.peer,#overview:not(:empty)) { background:var(--inner); border-radius:8px }
+.toolkit details { margin:12px 0; padding:13px 16px }
+.toolkit summary { font-size:13.5px; font-weight:560; cursor:pointer }
+.toolkit summary::marker { color:var(--muted) }
+.toolkit summary:hover { color:var(--blue) }
+.toolkit details[open] summary { margin-bottom:10px }
+.toolkit details[open] { border-color:var(--control) }
+.toolkit summary span { color:var(--blue) }
+.toolkit footer { border-top:1px solid var(--edge); margin:18px 0 0; padding:16px 0; font-size:12px; color:var(--muted) }
+
+/* Common input states, actions and inline validation */
+.toolkit button, .toolkit input::file-selector-button {
+  display:inline-flex; justify-content:center; align-items:center; gap:7px; min-height:35px;
+  padding:8px 13px; border-radius:6px; border:1px solid var(--control); background:#191f29;
+  color:#dce4f0; font:550 13px/1.35 var(--font); cursor:pointer; font-variant-numeric:tabular-nums;
+}
+.toolkit button svg { flex-shrink:0 }
+.toolkit button:disabled { opacity:.48; cursor:default }
+.toolkit button:not(:disabled):hover, .toolkit input::file-selector-button:hover {
+  color:white; background:#212b3a; border-color:#495773; box-shadow:none;
+}
+.toolkit button:is(.primary,.solid,#report,#refresh,#choose,#calculate,#run,#lockForecast),
+.toolkit :is(#manualForecast,#entry) > button {
+  color:white; background:var(--action); border-color:var(--action);
+}
+.toolkit button:is(.primary,.solid,#report,#refresh,#choose,#calculate,#run,#lockForecast):not(:disabled):hover,
+.toolkit :is(#manualForecast,#entry) > button:hover { background:var(--accent); border-color:var(--accent) }
+.toolkit button[aria-pressed=true], .toolkit button[aria-pressed=true]:hover {
+  background:var(--active); border-color:var(--accent); color:#a5c3ff;
+}
+.toolkit :is(input,select,textarea) { font:inherit; min-width:0; max-width:100%; accent-color:var(--accent) }
+.toolkit :is(input:not([type=checkbox],[type=file]),select,textarea) {
+  background:#0b0f16; border:1px solid var(--control); border-radius:6px;
+  font:480 14px/1.4 var(--font); padding:8px 10px; min-height:37px; width:100%;
+  color:#bcd2fa; font-variant-numeric:tabular-nums;
+}
+.toolkit :is(input:not([type=checkbox],[type=file]),select,textarea):not(:disabled):hover { border-color:#4c5e78 }
+.toolkit :is(input,select,textarea):focus { border-color:var(--accent); outline:1px solid #528bff66; outline-offset:1px }
+.toolkit input[type=checkbox] { width:16px; height:16px; cursor:pointer; margin:0 }
+.toolkit select { cursor:pointer }
+.toolkit :is(input,textarea)::placeholder { font-weight:400; color:#768396; opacity:1 }
+.toolkit :is(label,.fields label,.tools label) { color:#c2ccdb; font-size:12.5px; font-weight:515; gap:5px; min-width:0 }
+.toolkit label.toggle { gap:8px }
+.toolkit label span { color:var(--muted); font-size:11.5px; min-height:17px; font-weight:415 }
+.toolkit :is(.pass,.warn,.bad,#error,#notice:not(:empty),#entryStatus:not(:empty)) {
+  background:#113129; color:#83e3bf; font:460 13px/1.5 var(--font); padding:10px 14px;
+  margin:8px 0; border-radius:6px; overflow-wrap:anywhere;
+}
+.toolkit :is(.warn,#notice:not(:empty),#entryStatus:not(:empty)) { background:#31261b; color:#f6c484 }
+.toolkit :is(.bad,#error) { background:#3a1c25; color:#ffa0ac }
+.toolkit .warn a { color:#ffdaa4; text-decoration:underline }
+
+/* Financial results, comparison tables and charts */
+.toolkit :is(.stats,.facts) { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 20px; padding:15px var(--space); color:var(--muted); font-size:12px }
+.toolkit :is(.stats,.facts) b { font-size:clamp(17px,1.55vw,23px); color:var(--text); font-weight:605; letter-spacing:-.025em; line-height:1.3; margin-top:4px }
+.toolkit :is(.stats,.facts) > div { min-width:0; overflow-wrap:anywhere }
+.toolkit :is(.stats,.facts) > div:first-child b { color:var(--blue) }
+.toolkit #overview > .stats > div:first-child b { color:var(--positive) }
+.toolkit-ai .stats > div:first-child b { color:#ffb758 }
+.toolkit .scroll { padding:0; overflow:auto }
+.toolkit table { border-collapse:separate; border-spacing:0; font-size:13px }
+.toolkit :is(th,td) { padding:10px 14px; border-bottom:1px solid var(--subtle); color:#d4deec }
+.toolkit :is(th,td):first-child { background:var(--inner); min-width:125px; font-weight:550; color:var(--text) }
+.toolkit thead th, .toolkit thead th:first-child { font-weight:535; background:#1b222e; color:#aebacd; font-size:12px }
+.toolkit tbody tr:last-child :is(td,th) { border-bottom:0; color:#d4deec; font-weight:500 }
+.toolkit tbody tr.total :is(th,td) { background:#192539; font-weight:630; color:#c6dcff }
+.toolkit tbody tr:hover > :is(th,td) { background:#19212d }
+.toolkit .bar div, .toolkit .track { background:#222c3b; border-radius:3px }
+.toolkit .bar i { background:var(--accent); height:10px; border-radius:3px }
+.toolkit :is(article + article,.operating) i { background:var(--positive) }
+.toolkit .negative i { background:var(--negative) }
+.toolkit #chart svg { fill:var(--muted); font-family:var(--font) }
+.toolkit #chart path[stroke-width="3"], .toolkit #chart polyline[stroke-dasharray] { stroke:#ffb758 }
+.toolkit #chart path[stroke-width="15"] { stroke:#ae7c37 }
+.toolkit #chart path:not([stroke-width]) { stroke:#28313f }
+.toolkit #chart path[stroke-dasharray="2 3"] { stroke:#566785 }
+.toolkit #chart polyline:not([stroke-dasharray]) { stroke:var(--accent) }
+.toolkit #chart circle:is([fill="#137561"],[fill="#00705d"]) { fill:var(--accent) }
+.toolkit #chart circle:is([fill="#aa5412"],[fill="#966024"]) { fill:#ffb758 }
+.toolkit :where(.key,#legend) span::before { border-color:var(--accent); background:var(--accent) }
+.toolkit :where(.key,#legend) span:nth-child(2)::before { border-color:#ffb758; background:#ffb758 }
+.toolkit .key span:last-child::before { background:#ae7c37 }
+.toolkit .key span::before { border-radius:2px }
+
+/* Valuation workbook and analysis tabs */
+.toolkit :is(#workspaceMenu,.menu) {
+  display:flex; flex-wrap:wrap; gap:4px 24px; border-bottom:1px solid var(--edge);
+  margin:0 0 16px; scroll-margin-top:16px; padding:0;
+}
+.toolkit :is(#workspaceMenu,.menu) a {
+  padding:11px 0; font-weight:530; font-size:13.5px; border-radius:0; background:none;
+  color:var(--muted); text-decoration:none; border-bottom:2px solid transparent;
+}
+.toolkit :is(#workspaceMenu,.menu) a:hover { color:var(--text) }
+.toolkit :is(#workspaceMenu,.menu) a[aria-current] { color:#90b6ff; border-bottom-color:var(--accent) }
+.toolkit #reset { background:none; color:var(--muted); border:none; padding:3px 0; min-height:0; font-size:12px }
+.toolkit #reset:hover { color:var(--negative) }
+.toolkit .issuer-heading { display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; margin:16px 0; font-size:12.5px }
+.toolkit #activeName { display:block; font-size:14px; color:#dae3f1; font-weight:560; margin:0 }
+.toolkit .issuer-heading a { margin-left:auto }
+.toolkit .issuer-settings { padding:0; margin:0; background:none; border:none }
+.toolkit .issuer-settings summary { display:flex; min-height:24px; width:fit-content; align-items:center; gap:6px; color:var(--blue); font-size:12.5px }
+.toolkit .issuer-settings summary::-webkit-details-marker { display:none }
+.toolkit .issuer-settings[open] { width:100%; order:3; border:1px solid var(--edge); border-radius:8px; padding:14px; background:var(--surface) }
+.toolkit #metadata { margin:12px 0 }
+.toolkit #lookup + h3 { margin-top:22px }
+.toolkit #intro { max-width:none; font-size:12px }
+body:not([data-workspace=valuation]) .toolkit .issuer-settings,
+body[data-workspace=filings] .toolkit :is(.scenario-row,.issuer-heading a) { display:none }
+.toolkit .scenario-row { display:grid; grid-template-columns:minmax(218px,1fr) minmax(0,3fr); gap:12px; margin:14px 0 }
+.toolkit .marketLine {
+  display:grid; grid-template-rows:1fr auto; gap:6px; background:var(--surface); border:1px solid var(--edge);
+  padding:12px 16px; border-radius:9px;
+}
+.toolkit #market { width:100%; margin:0 }
+.toolkit #market label { flex-direction:row; align-items:center; justify-content:space-between; font-size:12px }
+.toolkit #market input { width:40%; padding:6px 8px; min-height:32px }
+.toolkit #priceNote { font-size:12.5px; color:#bcc9dc }
+.toolkit .choices { gap:12px; margin:0; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.toolkit .choices button {
+  position:relative; display:block; width:100%; text-align:left; padding:13px 18px; overflow-wrap:anywhere;
+  color:var(--muted); border-radius:9px; background:var(--surface); border:1px solid var(--edge); font-size:13px;
+}
+.toolkit .choices button::after {
+  content:""; position:absolute; right:14px; top:14px; width:10px; height:10px; border:1px solid #536074; border-radius:50%;
+}
+.toolkit .choices button[aria-pressed=true]::after { background:var(--accent); border-color:var(--accent); box-shadow:inset 0 0 0 2px var(--active) }
+.toolkit .choices strong { font-size:clamp(15px,1.4vw,21px); color:var(--text); font-weight:585; letter-spacing:-.02em; margin-top:6px }
+.toolkit .choices button[aria-pressed=true] strong { color:#c8dcff }
+.toolkit .choices button:first-child strong { color:#ff93a0 }
+.toolkit .choices button:last-child strong { color:#64e8bc }
+.toolkit #overview > .stats { padding-block:17px }
+.toolkit .workspace { margin-top:14px }
+.toolkit .jump a[href*="learn"] { margin-left:auto; color:var(--blue) }
+.toolkit #excelStatus { color:var(--positive) }
+.toolkit #thesisDraft { border-left:3px solid var(--accent) }
+.toolkit #distribution .bar.below i { background:#b77c52 }
+.toolkit #distribution .bar.above i { background:var(--positive) }
+.toolkit #distribution .bar.cross i { background:var(--accent) }
+.toolkit .heat td { padding:1px }
+.toolkit .heat td div { color:#131313; filter:invert(1) hue-rotate(180deg); padding:13px; border-radius:3px }
+.toolkit .heat .focus { box-shadow:inset 0 0 0 2px #111; font-weight:700 }
+.toolkit .peer { padding:14px }
+.toolkit .peer button { color:#ff8c9a }
+
+/* Quarterly reporting */
+.toolkit-earnings #drop {
+  background:#101c2f; border:1px dashed #436699; border-radius:9px; padding:18px; gap:8px; color:var(--text);
+}
+.toolkit-earnings #drop.over { background:#1a345e; border-color:var(--accent) }
+.toolkit-earnings #drop svg { color:var(--blue) }
+.toolkit-earnings #drop b { font-size:16px; font-weight:600 }
+.toolkit-earnings #drop span, .toolkit-earnings #cards span { color:var(--faint); font-size:12px }
+.toolkit-earnings #history { font:13px/1.6 ui-monospace,monospace }
+.toolkit-earnings #cards article { color:var(--faint) }
+.toolkit-earnings #cards strong { color:var(--text); font-size:25px; font-weight:610; margin:5px 0 }
+.toolkit-earnings #results:has(#switch button:nth-child(1)[aria-pressed=true]) #cards article:nth-child(1),
+.toolkit-earnings #results:has(#switch button:nth-child(2)[aria-pressed=true]) #cards article:nth-child(2),
+.toolkit-earnings #results:has(#switch button:nth-child(3)[aria-pressed=true]) #cards article:nth-child(3) {
+  background:var(--active); border-color:#34598b;
+}
+.toolkit-earnings #summary { color:var(--faint); font-size:14px }
+.toolkit-earnings .key { color:var(--faint); font-size:12px }
+.toolkit-earnings :is(#editor,#pdf):last-of-type { margin-bottom:0 }
+.toolkit-earnings .upload { align-items:center }
+.toolkit-earnings .upload p b { color:var(--text) }
+.toolkit-earnings .fields { align-items:end }
+.toolkit-earnings #manualForecast .fields { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.toolkit-earnings #logMessage { color:var(--blue) }
+.toolkit-earnings #drivers p, .toolkit-earnings #accuracy p { margin-top:8px }
+.toolkit-earnings #saveStatus { margin-top:12px }
+
+/* Equity research and case analysis */
+.toolkit-nvidia .intro { padding:0; gap:6% }
+.toolkit-nvidia .intro .tag { display:flex; align-items:center; gap:10px }
+.toolkit-nvidia .intro h1 { margin:13px 0; font-size:clamp(24px,2.45vw,38px) }
+.toolkit-nvidia .lede { font-size:15px; max-width:630px }
+.toolkit-nvidia .bridge { padding:15px 20px }
+.toolkit-nvidia .bridge div { font-size:13px; padding:7px 0; border-color:var(--edge); color:#bdc8d8 }
+.toolkit-nvidia .bridge b { font-weight:570; color:var(--text) }
+.toolkit-nvidia .bridge .sum, .toolkit-nvidia .bridge .sum b { font-weight:600; color:var(--positive) }
+.toolkit-nvidia .bridge a { margin-left:10px }
+.toolkit-nvidia .bridge .tag { margin:0 0 5px }
+.toolkit-nvidia main > .controls { margin-top:0 }
+.toolkit-nvidia :is(.row,.controls) { flex-wrap:wrap }
+.toolkit-nvidia #insight { font-size:14px; font-weight:500; color:#a2c3ff }
+.toolkit-nvidia .legend b:first-child::before { background:var(--accent) }
+.toolkit-nvidia .legend b:last-child::before { background:var(--positive) }
+.toolkit-nvidia .legend b { font-weight:500; color:#c9d4e4 }
+.toolkit-nvidia #overview .bar i { height:10px }
+.toolkit-nvidia #sources a { margin-right:10px }
+.toolkit-ai :is(#context,.selections span,#fundStatus,#flags span,#stocks th span) { color:var(--muted); font-size:12.5px }
+.toolkit-ai #source { font-size:12.5px }
+.toolkit-ai #status:not(:empty,.warn) { color:var(--blue); font-size:13px }
+.toolkit-ai .segment { font-size:13px }
+.toolkit-ai .track i[style*="#b2603d"] { background:var(--negative) !important }
+.toolkit-ai .track i[style*="#277865"] { background:var(--positive) !important }
+.toolkit-ai #flags article { border-top:2px solid #2b9078 }
+.toolkit-ai #flags .triggered { border-top-color:var(--negative) }
+.toolkit-ai #flags .tools span { color:var(--positive); background:#10352f; font-size:11px; font-weight:550 }
+.toolkit-ai #flags .triggered .tools span { color:#ff94a3; background:#361b25 }
+.toolkit-ai #flags b { font-size:21px; font-weight:590 }
+.toolkit-ai #flags p { font-size:13px }
+.toolkit-ai #legend { color:#c6d2e0 }
+.toolkit-ai #legend span::before { background:none }
+.toolkit-ai #historyRows button { padding:4px 9px; min-height:28px }
+.toolkit-ai #historyRows button:disabled { background:var(--active); color:var(--blue); opacity:1 }
+.toolkit-ai #loading { accent-color:var(--accent) }
+.toolkit-ai main:has(#dashboard[hidden]) .shortcut :is([href="#signals"],[href="#names"],[href="#log"]) { display:none }
+.toolkit-ai .selections { gap:14px }
+.toolkit-ai .selections button { min-height:38px }
+
+/* Learning centre */
+.toolkit-learn header { padding-bottom:0 }
+.toolkit-learn .menu { margin-top:15px }
+.toolkit-learn .progress { color:var(--muted); font-size:12.5px }
+.toolkit-learn progress { background:var(--edge); accent-color:var(--accent) }
+.toolkit-learn progress::-webkit-progress-bar { background:var(--edge) }
+.toolkit-learn progress::-webkit-progress-value { background:var(--accent) }
+.toolkit-learn :is(#timeline,#practiceArea,#dictionary) { border:none; padding:0; background:none; gap:16px }
+.toolkit-learn #timeline aside { border:1px solid var(--edge); border-radius:10px; padding:17px 10px; background:var(--surface); align-self:start }
+.toolkit-learn #timeline aside small { margin-left:10px }
+.toolkit-learn #years::before { background:#344052 }
+.toolkit-learn #years a { padding-block:10px; font-size:13px; color:#aab6c9; font-weight:450 }
+.toolkit-learn #years a::before { background:var(--surface); border-color:#596981 }
+.toolkit-learn #years a.done::before { background:var(--positive); border-color:var(--positive) }
+.toolkit-learn #years a:hover { background:#17202e; color:#e1e8f3 }
+.toolkit-learn #years a[aria-current] { background:var(--active); color:var(--text) }
+.toolkit-learn #years a[aria-current]::before { background:var(--accent); border-color:var(--accent) }
+.toolkit-learn :is(#lesson,#entries,#practiceArea) :is(article,details) { background:var(--surface) }
+.toolkit-learn :is(#lesson,#practiceArea) article { padding:clamp(16px,2vw,30px) }
+.toolkit-learn :is(#headline,.practice h2) { font-size:clamp(21px,2vw,28px); margin:8px 0 15px }
+.toolkit-learn :is(#story,.reading p,details p) { color:#b9c5d8; font-size:14px; line-height:1.65; margin:0 }
+.toolkit-learn .reading { margin:18px 0; background:#141f32; border-left:3px solid var(--accent); padding:13px 18px }
+.toolkit-learn .reading b { color:#b5d0ff }
+.toolkit-learn .reading p { margin-top:4px }
+.toolkit-learn #links a { color:#9bbdff; background:#192945; font-size:12px; font-weight:540 }
+.toolkit-learn #citations { color:var(--muted); font-size:12.5px }
+.toolkit-learn .exercise h3 { margin-top:9px; line-height:1.4 }
+.toolkit-learn .answers button { justify-content:flex-start; padding:12px; font-weight:505 }
+.toolkit-learn .answers button:disabled { color:var(--muted); opacity:1 }
+.toolkit-learn .answers button.right { background:#123029; color:#7decbd; border-color:#287561 }
+.toolkit-learn .answers button.wrong { background:#391e27; color:#ff94a3; border-color:#843949 }
+.toolkit-learn .filters button { height:38px }
+.toolkit-learn #entries details { padding:0; margin:0 }
+.toolkit-learn #entries summary { padding:14px 17px; margin:0 }
+.toolkit-learn #entries summary span { color:var(--muted) }
+.toolkit-learn #entries details[open] summary { background:#15243e }
+.toolkit-learn .entry { padding:15px 17px }
+.toolkit-learn .practice .solid { min-height:38px }
+
+@media(max-width:960px) {
+  .toolkit .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .toolkit .stats div { min-width:0 }
+  .toolkit .scenario-row { grid-template-columns:minmax(0,1fr); gap:10px }
+  .toolkit .marketLine { display:flex; gap:8px 18px; padding:10px 14px }
+  .toolkit #market { width:250px; max-width:100% }
+  .toolkit .issuer-heading a, .toolkit .jump a[href*="learn"] { margin-left:0 }
+  .toolkit #workspaceMenu { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; padding-bottom:9px }
+  .toolkit #workspaceMenu a { border:0; padding:8px; font-size:13px; border-radius:6px }
+  .toolkit #workspaceMenu [aria-current] { background:var(--active) }
+  .toolkit #workspaceMenu a:hover { color:var(--text); background:#18202e }
+  .toolkit-nvidia .bridge { flex-basis:46% }
+  .toolkit .choices button { padding:12px 14px }
+  .toolkit .choices strong { font-size:16px }
+}
+@media(max-width:760px) {
+  .toolkit header { padding:18px 0 12px }
+  .toolkit .mast { gap:10px }
+  .toolkit .sub { margin-top:10px; gap:6px 12px; font-size:12px }
+  .toolkit :is(.jump,.shortcut,.menu) { gap:7px 16px }
+  .toolkit :is(.jump,.shortcut,.menu) a { font-size:12.5px }
+  .toolkit :is(.fields,.panel,.split,.upload,.pdfGrid,#charts) { gap:12px }
+  .toolkit section :is(.stats,.facts,article,.peer,details) { padding:12px }
+  .toolkit :is(th,td) { font-size:12px; padding:8px }
+  .toolkit :is(th,td):first-child { min-width:98px; max-width:120px }
+  .toolkit .heat td div { padding:9px }
+  .toolkit footer { font-size:12px; line-height:2 }
+  .toolkit .stats, .toolkit .facts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 8px }
+  .toolkit .stats b, .toolkit .facts b { font-size:17px }
+  .toolkit :is(label,.tools label,.fields label) { font-size:12px }
+  .toolkit .fields label span { font-size:11px; min-height:32px }
+  .toolkit :is(input:not([type=checkbox],[type=file]),select,textarea) { font-size:16px; padding:7px }
+  .toolkit button { padding:8px 10px; font-size:12.5px }
+  .toolkit .issuer-heading { margin:12px 0; gap:8px 14px }
+  .toolkit .issuer-heading a, .toolkit .issuer-settings summary { font-size:12px }
+  .toolkit #activeName { font-size:13px }
+  .toolkit #workspaceMenu { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .toolkit #workspaceMenu a { font-size:12px; padding:7px }
+  .toolkit .choices { gap:6px }
+  .toolkit .choices button { padding:10px; font-size:12px }
+  .toolkit .choices button::after { width:8px; height:8px; top:12px; right:8px }
+  .toolkit .choices strong { font-size:13px }
+  .toolkit .marketLine { justify-content:space-between }
+  .toolkit-earnings #manualForecast .fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .toolkit-earnings #drop { padding:14px }
+  .toolkit-nvidia .intro { grid-template-columns:minmax(0,1fr); gap:15px }
+  .toolkit-nvidia .lede { font-size:14px }
+  .toolkit-nvidia .bridge { padding:14px }
+  .toolkit-nvidia .legend { gap:8px; flex-wrap:wrap }
+  .toolkit-learn .progress { font-size:12px }
+  .toolkit-learn .menu { margin:10px 0 12px }
+}
+@media(max-width:560px) {
+  .toolkit-valuation .mast .tools { display:grid; width:100%; grid-template-columns:1fr 1fr }
+  .toolkit .issuer-settings[open] #metadata { grid-template-columns:1fr }
+  .toolkit-earnings .mast .tools { width:100%; display:grid; grid-template-columns:1fr 1fr }
+  .toolkit-earnings .mast .tools a { grid-column:1/-1; order:3 }
+  .toolkit-nvidia .bridge small { display:flex; flex-wrap:wrap; gap:4px 9px }
+  .toolkit-nvidia .bridge a { margin-left:0 }
+  .toolkit #market { width:100% }
+  .toolkit-ai .selections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+  .toolkit-ai .selections span { font-size:11.5px }
+  .toolkit-ai .selections select { padding-inline:5px; font-size:14px }
+  .toolkit-earnings #chart svg { min-width:640px; font-size:14px }
+  .toolkit .fields label span { min-height:34px }
+  .toolkit-earnings #manualForecast .fields { grid-template-columns:1fr }
+  .toolkit-nvidia .bars { grid-template-columns:62px minmax(0,1fr) }
+  .toolkit-nvidia .bar { padding-right:67px; font-size:11px }
+}
+@media print {
+  .toolkit { width:100%; padding:0; print-color-adjust:exact }
+  .toolkit :is(.tools,button,#workspaceMenu,.jump,.menu,.shortcut,.issuer-settings,.controls) { display:none }
+  .toolkit :is(article,.stats,.facts) { break-inside:avoid }
+}
+
+.toolkit #pickQuote { padding:3px 0; gap:5px; background:none; min-height:auto; color:var(--blue); border:none; font-size:12.5px }
+.toolkit #pickQuote:hover { color:#afcaff; box-shadow:none }
+body[data-workspace=filings] #pickQuote { display:none }
+.md-form .import-price { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:16px; font-weight:550 }
+.md-form .import-price b { margin-left:auto; font-size:20px; letter-spacing:-.45px }
+.md-form .import-confirm { display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.5; font-weight:450 }
+.md-form .import-confirm input { width:15px; height:15px; margin:2px 0; flex-shrink:0; accent-color:var(--accent) }
+.md-form .md-main:disabled { opacity:.48; cursor:default }

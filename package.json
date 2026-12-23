@@ -1,0 +1,12 @@
+{
+  "name": "meridian-finance-toolkit",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Markets, global macro, equity research and financial modeling",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js && node market-test.js && node news-test.js && node risk-test.js && node dashboard-test.js",
+    "snapshot": "node snapshot.js"
+  },
+  "engines": {"node": ">=18"}
+}
